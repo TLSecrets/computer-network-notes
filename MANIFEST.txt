@@ -6,8 +6,8 @@ lines=6318
 
 file=README.md
 title=仓库说明与版权许可
-sha256=e7bf14b83933501201b26581a8933f9a3f36df3f4a635fa86e8796774ce907ec
-bytes=5187
+sha256=2adefd430c71610824353a1754ad4ff6808d1ac86edc556f564910a82ca8dd16
+bytes=5207
 lines=62
 
 file=交付说明.md
@@ -16,6 +16,6 @@ sha256=a038a4de56ed2f3f4010e24da2f0afd2b9255bbb885ee122f1a4721b9f84829e
 bytes=9945
 lines=95
 
-generated=2026-12-11T23:12:23.013Z
+generated=2026-12-11T23:18:55.005Z
 source=计算机网络基础_学习与自测.html
 external_refs=0
