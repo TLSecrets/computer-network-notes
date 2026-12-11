@@ -12,10 +12,10 @@ lines=61
 
 file=交付说明.md
 title=交付说明与验收记录
-sha256=c695c37b8d597b61df58715bbbe549c24ed72a0c70d78930354cfa48fc826344
-bytes=8015
-lines=78
+sha256=ece9918cf63ac5eba08259363dcbd4fe0f3c523a935c16e56493a7579437808e
+bytes=8378
+lines=89
 
-generated=2026-12-11T15:16:50.141Z
+generated=2026-12-11T15:35:21.754Z
 source=计算机网络基础_学习与自测.html
 external_refs=0
