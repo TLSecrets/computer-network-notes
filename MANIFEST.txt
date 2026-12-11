@@ -1,7 +1,21 @@
-﻿file=index.html
+file=index.html
 title=计算机网络基础 · 学习与自测
 sha256=72ec36643297cfa8658f190cc827d5ca75c1fd999e012d6c3318ae59f18f6aae
 bytes=8056054
-generated=2026-12-11 23:12:18
+lines=6274
+
+file=README.md
+title=仓库说明与版权许可
+sha256=9681b1c9daf0b16ef936354d9426b9c4ad393e72d578eeffc1f8994159b93e41
+bytes=4946
+lines=61
+
+file=交付说明.md
+title=交付说明与验收记录
+sha256=c695c37b8d597b61df58715bbbe549c24ed72a0c70d78930354cfa48fc826344
+bytes=8015
+lines=78
+
+generated=2026-12-11T15:16:50.141Z
 source=计算机网络基础_学习与自测.html
 external_refs=0
