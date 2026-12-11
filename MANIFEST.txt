@@ -10,9 +10,9 @@ bytes=4985
 
 file=交付说明.md
 title=交付说明与验收记录
-sha256=f047cc21a93f0427e9dfd78ea33a1382005aa5ff1635b4cf99abe45531db7538
+sha256=b30e8b732fb60adb744a4ae7fda3c55911c861af57b88912c7bc481de6d729a5
 bytes=7141
 
-generated=2026-12-11T09:44:01.718Z
+generated=2026-12-11T09:57:38.571Z
 source=计算机网络基础_学习与自测.html
 external_refs=0
