@@ -1024,19 +1024,20 @@ a.btn{text-decoration:none}
     "还没读的：第 3、4、5 章练习题（2023-2024），《复习题及答案(精华版)》169 KB，《计算机网络技术基础》习题答案 43 KB，《20260916_练习题.docx》里其实是 63 张教材目录截图（不是练习题，只看过前两张），教材正文也没读。这些留在下一版往里加。",
     "题型会变：2021 秋是选择 20 题 40 分；2022、2025 秋是选择 10 题 20 分＋填空 10 空 20 分＋简答 4 题 20 分＋综合 5 题 40 分；2023 秋是单选 20 题 40 分＋填空 20 分＋简答 4 题 24 分＋应用 2 题 16 分；2025 春又是选择 30 分＋判断 20 分＋简答 24 分＋综合 26 分。别把哪一年的分值当定论。",
     "没核过的：课件有几处排版/印刷不一致，我按自己算的写、出处照原文：第 63 页超网那例把 198.48.x 写成了 192.48.0.0；第 81 页广播地址那例把 182.82.79.255 写成了 180.80.79.255。题目和式子都以你打开原页看到的为准；标「未核」的，打开时先看一眼。",
-    "实验题这块（t13）是我补的：你说不确定就默认考，内容照 2025 秋《练习：实验题2》的八小问搭，答案我按题目要求重写了 ACL（参考答案那版有三处错，写进了 l9 和 q34）。2026-2027 的复习课件里没有任何命令，所以这块考不考，材料判断不了。"
+    "实验题这块（t13）是我补的：你说不确定就默认考，内容照 2025 秋《练习：实验题2》的八小问搭，答案我按题目要求重写了 ACL（参考答案那版有三处错，写进了 l9 和 q34）。2026-2027 的复习课件里没有任何命令，所以这块考不考，材料判断不了。",
+    "2026-12-14 加：《打印店-计算机网络基础重点.docx》60 段文字 + 6 张图都读了。它讲的是网络编程（Winsock、WSAAsyncSelect、TCP 分段 / UDP 分片），2025 秋 99 页复习课件里一次都没有，还提 eNSP 和实验 6 Socket 编程（和 2025 秋的锐捷配置实验题对不上）。来源我不知道，按你说「不知道就默认考」先加进 t14–t17，考点都标了「推断」。它有几处笔误我在题里改了：①「波特率 30 bps」应为 10 k Baud（30 kbps 是比特率）；② WSAGETSELECTERRORT 多一个 T（应为 WSAGETSELECTERROR）。"
   ],
   "today": [
     {
-      "text": "先看「这 23 天怎么复习」（5 分钟）",
+      "text": "看「这 23 天怎么复习」里 12-14 新增的那一节（5 分钟）",
       "go": "open:plan"
     },
     {
-      "text": "读「封装与分层」速成讲，再做 3 道第 1 章的题（约 20 分钟）",
-      "go": "quiz:t1"
+      "text": "读「Winsock TCP 服务端 12 空」速成讲，做 q35（约 20 分钟）",
+      "go": "quiz:t14"
     },
     {
-      "text": "睡前口述 5 分钟：TCP/IP 四层各叫段/包/帧/比特里的哪一个",
+      "text": "睡前口述 5 分钟：TCP 服务端 6 个函数顺序",
       "go": "recite"
     }
   ],
@@ -1376,6 +1377,72 @@ a.btn{text-decoration:none}
           "page": 1,
           "note": "通篇没有配置命令，不能据此判断今年考不考",
           "printed": ""
+        }
+      ]
+    },
+    {
+      "id": "t14",
+      "name": "Socket 网络编程：Winsock 的 TCP / UDP 全流程（代码填空）",
+      "form": "综合应用 · 代码填空 / 写代码",
+      "from": "推断",
+      "count": "打印店重点 5 处提到，还写「重要！重要！重要！」；2025 秋复习课件 0 次、旧材料也没有",
+      "basis": [
+        {
+          "file": "打印店-计算机网络基础重点.docx",
+          "page": 1,
+          "printed": "",
+          "note": "第 51、52、58 段：TCP、UDP 实现网络编程（服务端、客户端）……从头文件开始……这部分代码要全部会写"
+        },
+        {
+          "file": "打印店-计算机网络基础重点.docx",
+          "page": 1,
+          "printed": "",
+          "note": "图 4–6：在线测试的 Winsock TCP 服务端 12 空代码填空题（36 分）及参考答案"
+        }
+      ]
+    },
+    {
+      "id": "t15",
+      "name": "TCP 分段与 UDP 分片：1460 和 1480 怎么算",
+      "form": "计算 · 简答",
+      "from": "推断",
+      "count": "打印店重点第 25–30 段连着 4 问（为什么分段、TCP 分段、UDP 分片、最大长度）",
+      "basis": [
+        {
+          "file": "打印店-计算机网络基础重点.docx",
+          "page": 1,
+          "printed": "",
+          "note": "第 25–30 段：TCP 字节流分段机制；TCP 分段计算；UDP 分片计算"
+        }
+      ]
+    },
+    {
+      "id": "t16",
+      "name": "WSAAsyncSelect 模型：高低位、步骤、优缺点",
+      "form": "简答 · 填空",
+      "from": "推断",
+      "count": "打印店重点第 36–38 段 + 图 2 的脑图（一整页都是它）",
+      "basis": [
+        {
+          "file": "打印店-计算机网络基础重点.docx",
+          "page": 1,
+          "printed": "",
+          "note": "第 36–38 段：WSAAsyncSelect 的工作原理及优缺点、使用基本过程、wParam/lParam"
+        }
+      ]
+    },
+    {
+      "id": "t17",
+      "name": "打印店重点的零散点：曼彻斯特、混合调制、转发表、端口类型、MAC 与 IP",
+      "form": "选择 · 填空 · 简答",
+      "from": "推断",
+      "count": "打印店重点第 1–2、20–24 段；单个点都只有 1 处，但列在「重点内容」里",
+      "basis": [
+        {
+          "file": "打印店-计算机网络基础重点.docx",
+          "page": 1,
+          "printed": "",
+          "note": "第 1–2、20–24 段：曼彻斯特、混和调制、ARP、RIP/OSPF、MAC 与 IP 区别、VLAN 端口类型、路由表与转发表"
         }
       ]
     }
@@ -2796,6 +2863,1529 @@ a.btn{text-decoration:none}
       "front": "实验题八步骨架是什么？每一步记一条最关键的命​令。",
       "back": "① 远程管理 enable secret（交换机分 level 1/15）② VLAN：vlan 20 + switchport access vlan ③ Trunk：switchport mode trunk ④ 生成树：spanning-tree mode rstp + priority 4096 定根 ⑤ 地址：interface vlan 20 + ip address ⑥ PPP：encapsulation ppp + ppp pap ⑦ RIP：router rip + version 2 + no auto-summary ⑧ ACL：access-list + ip access-group in。",
       "trap": "「RIP 不用写掩码」和「RIP 要写 no auto-summary」两条同时成立，别只记一条：有类协议不写掩码，但不关自动汇总，子网路由会被汇总没。"
+    },
+    {
+      "id": "l10",
+      "type": "lesson",
+      "topic": "t14",
+      "minutes": 12,
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "47、【填空客观题（自动批阅）】（36分）",
+        "checked": true
+      },
+      "one": "12 个空其实是一条固定流水线：WSAStartup 办执照 → socket 订门面 → 填地址 → bind 挂门牌 → listen 开门 → accept 迎客。把流水线的名字记牢，空挖在哪儿都能填。",
+      "why": "先想「服务器怎么才能被陌生人找到」：它得先有地址（bind）再开着门等（listen）。所以 serverAddr 三个字段是：sin_family=AF_INET（IPv4 地址族）、sin_port=htons(PORT)（端口要转成网络字节序，短整型 htons）、sin_addr.s_addr=INADDR_ANY（本机任何网卡都行）。socket(AF_INET, SOCK_STREAM, 0) 两个参数：地址族 + 流式套接字（TCP）。accept 是「从监听队列里取一个客户端」，第一个参数必须是监听套接字 sListen，不是 sClient。accept 后要打印对方 IP 和端口：sin_addr 是二进制，用 inet_ntop 转成点分字符串；端口是网络字节序，用 ntohs 转回主机序。WSAStartup 的第一个参数是版本号，用 MAKEWORD(2,2) 拼出来。",
+      "memo": "WSAStartup(MAKEWORD) → socket(AF_INET, SOCK_STREAM, 0) → sin_family / sin_port=htons / sin_addr=INADDR_ANY → bind → listen → accept(sListen) → inet_ntop / ntohs",
+      "example": {
+        "stem": "#include <iostream>\nusing namespace std;\n#include <WinSock2.h>\n#pragma comment(lib,\"WS2_32.lib\")\n#include <WS2tcpip.h>\nconst int PORT = 8000;\nconst char *IP = \"127.0.0.1\";\nconst int MSG_SIZE = 1024;\nSOCKET sListen;  //用于监听客户端连接的套接字\nSOCKET sClient;  //用于和客户端保持长连接的套接字\nint main(){\n    WSADATA wsaData;\n    if (WSAStartup (____(1)____(2, 2), &wsaData) != 0){\n        cout<<\"WSAStartup调用失败\"<<endl;\n    }\n    sListen = socket (____(2)____, ____(3)____, 0);\n    sockaddr_in serverAddr;\n    serverAddr.____(4)____ = AF_INET;\n    serverAddr.sin_port = ____(5)____ (PORT);\n    serverAddr.sin_addr.s_addr = ____(6)____;\n    ____(7)____ (sListen, (const sockaddr *)&serverAddr, sizeof (serverAddr));\n    ____(8)____ (sListen, 5);\n    sockaddr_in remoteAddr;\n    int nAddrLen = ____(9)____ (remoteAddr);\n    sClient = accept (____(10)____, (sockaddr *)&remoteAddr, &nAddrLen);\n    char buf[20]={0};\n    ____(11)____(AF_INET,&remoteAddr.sin_addr,buf,sizeof(buf));\n    cout << \"接收到新连接,来自IP:\" << buf << \",端口:\" << ____(12)____(remoteAddr.sin_port) << endl;\n}",
+        "steps": [
+          "（1）MAKEWORD：WSAStartup 要 2.2 版本（2）AF_INET：IPv4 地址族（3）SOCK_STREAM：TCP 字节流",
+          "（4）sin_family（5）htons：主机序→网络序的 16 位端口（6）INADDR_ANY：0.0.0.0，本机所有地址",
+          "（7）bind 绑定地址（8）listen 开始监听，第二个参数是队列长度（9）sizeof：取 remoteAddr 的大小",
+          "（10）sListen：accept 从监听套接字上接客（11）inet_ntop：二进制 IP→字符串（12）ntohs：端口转回主机序"
+        ],
+        "answer": "（1）MAKEWORD　（2）AF_INET　（3）SOCK_STREAM　（4）sin_family　（5）htons　（6）INADDR_ANY　（7）bind　（8）listen　（9）sizeof　（10）sListen　（11）inet_ntop　（12）ntohs",
+        "src": {
+          "from": "原题",
+          "file": "打印店-计算机网络基础重点.docx",
+          "page": 1,
+          "quote": "正确答案【1】MAKEWORD … 【12】ntohs",
+          "checked": true
+        }
+      },
+      "real": {
+        "stem": "同一个程序里，把 accept 那一句挖掉：sClient = accept(______, (sockaddr *)&remoteAddr, &nAddrLen); 这里填什么？为什么不是 sClient？",
+        "answer": "sListen。accept 是在「监听套接字」的已连接队列里取一个客户端，返回值才是新的 sClient；sClient 此时还没出生。",
+        "src": {
+          "from": "原题",
+          "file": "打印店-计算机网络基础重点.docx",
+          "page": 1,
+          "quote": "sClient = accept (______, (sockaddr *)&remoteAddr, &nAddrLen);",
+          "checked": true
+        }
+      },
+      "try": {
+        "stem": "合上材料，按顺序写出 TCP 服务端从 WSAStartup 到 accept 的 6 个函数名。",
+        "answer": "WSAStartup → socket → bind → listen → accept →（之后 recv / send → closesocket → WSACleanup）",
+        "steps": [
+          "办证 WSAStartup",
+          "开门 socket",
+          "挂牌 bind",
+          "开业 listen",
+          "迎客 accept"
+        ]
+      }
+    },
+    {
+      "id": "l11",
+      "type": "lesson",
+      "topic": "t14",
+      "minutes": 15,
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "从头文件开始，到如何建立TCP（服务端和客户端）或者UDP（服务端和客户端）连接的过程，这部分代码要全部会写",
+        "checked": true
+      },
+      "one": "TCP 像打电话：先 connect 拨过去，通了再 send/recv；UDP 像寄明信片：不连接，每次 sendto 都写上地址。两套代码骨架只差几个函数名，但「服务端」都必须先 bind。",
+      "why": "把四条流程背成一串名字。TCP 服务端：WSAStartup → socket → bind → listen → accept → recv / send → closesocket → WSACleanup。TCP 客户端：WSAStartup → socket → connect → send / recv → closesocket → WSACleanup（客户端不 bind，connect 时操作系统自动给它分配临时端口）。UDP 服务端：socket(AF_INET, SOCK_DGRAM, 0) → bind → recvfrom → sendto。UDP 客户端：socket → sendto → recvfrom。头文件是 winsock2.h 和 ws2tcpip.h，并 #pragma comment(lib, \"ws2_32.lib\")。记住两个「进出口」：sendto/recvfrom 比 send/recv 多出地址和地址长度两个参数。inet_pton 把字符串 IP 转成二进制填进 sin_addr（TCP 客户端、UDP 客户端用）；htons 转端口；服务器填 INADDR_ANY。",
+      "memo": "TCP 服务端：socket→bind→listen→accept→recv→send→closesocket｜TCP 客户端：socket→connect→send→recv→closesocket｜UDP 服务端：socket→bind→recvfrom→sendto｜UDP 客户端：socket→sendto→recvfrom",
+      "example": {
+        "stem": "WSADATA wsaData;\nWSAStartup(MAKEWORD(2, 2), &wsaData);\nSOCKET s = socket(AF_INET, SOCK_STREAM, 0);\nsockaddr_in addr = {};\naddr.sin_family = AF_INET;\naddr.sin_port = htons(8000);\ninet_pton(AF_INET, \"127.0.0.1\", &addr.sin_addr);\n____(1)____(s, (sockaddr*)&addr, sizeof(addr));   // 拨号，发起连接\nsend(s, \"hello\", 5, 0);\nchar buf[1024] = {};\nint n = ____(2)____(s, buf, sizeof(buf), 0);      // 收数据\n____(3)____(s);                                  // 关套接字\nWSACleanup();",
+        "steps": [
+          "（1）connect：主动发起三次握手（2）recv：收数据（3）closesocket：关套接字；最后 WSACleanup"
+        ],
+        "answer": "（1）connect　（2）recv　（3）closesocket",
+        "src": {
+          "from": "自编",
+          "file": "",
+          "page": 0,
+          "quote": "",
+          "checked": true
+        }
+      },
+      "real": {
+        "stem": "UDP 服务端的两句：recvfrom(s, buf, sizeof(buf), 0, (sockaddr*)&from, &fromLen) 和 sendto(…)。用 UDP 服务端时 socket 的第二个参数是什么？UDP 要不要 listen 和 accept？",
+        "answer": "SOCK_DGRAM。UDP 是无连接：不要 listen，也不要 accept，bind 完直接 recvfrom / sendto。",
+        "src": {
+          "from": "自编",
+          "file": "",
+          "page": 0,
+          "quote": "",
+          "checked": true
+        }
+      },
+      "try": {
+        "stem": "不看材料，写出四条流程的函数顺序：TCP 服务端、TCP 客户端、UDP 服务端、UDP 客户端。",
+        "answer": "TCP 服务端 socket→bind→listen→accept→recv/send→closesocket；TCP 客户端 socket→connect→send/recv→closesocket；UDP 服务端 socket→bind→recvfrom/sendto；UDP 客户端 socket→sendto→recvfrom。四条都要先 WSAStartup，最后 WSACleanup。",
+        "steps": [
+          "先写都有的：WSAStartup、socket、closesocket、WSACleanup",
+          "TCP 多的三个：bind、listen、accept（只有服务端）和 connect（只有客户端）",
+          "UDP 用 recvfrom/sendto，别写 listen/accept"
+        ]
+      }
+    },
+    {
+      "id": "l12",
+      "type": "lesson",
+      "topic": "t16",
+      "minutes": 10,
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "WSAAsyncSelect模型的工作原理及优缺点",
+        "checked": true
+      },
+      "one": "WSAAsyncSelect 就是告诉 Windows：「这个套接字有动静时，给我的窗口发一条自定义消息。」你只管在窗口过程里按消息类型分派，不用在原地死等。",
+      "why": "平时 recv 会阻塞：没数据就一直等在那里。WSAAsyncSelect(s, hWnd, wMsg, 事件掩码) 是「登记愿望」：把这个套接字和窗口句柄绑在一起，告诉系统「它有 FD_READ / FD_ACCEPT / FD_WRITE / FD_CLOSE 这类事件时，就往我窗口发 wMsg 这条自定义消息」。调用以后套接字自动变成非阻塞。消息来了，窗口过程收到这条 wMsg：wParam 是发生事件的套接字句柄（哪个 socket）；lParam 低 16 位是事件类型，用 WSAGETSELECTEVENT(lParam) 取；高 16 位是错误码，用 WSAGETSELECTERROR(lParam) 取。然后 switch 事件类型：FD_ACCEPT 就 accept，FD_READ 就 recv，FD_CLOSE 就 closesocket。步骤：① 创建窗口、注册自定义消息 ② socket ③ bind / listen（或 connect）④ WSAAsyncSelect 登记事件 ⑤ 窗口过程里按事件设 switch。优点：单线程、事件驱动，不用轮询、不用多线程，资源开销小。缺点：依赖窗口消息机制（只能在 Windows 的窗口程序里用）；所有事件都在同一个窗口过程里串行处理，处理慢了会堵住后面的事件；连接多了性能不好。",
+      "memo": "WSAAsyncSelect(s, hWnd, wMsg, 事件掩码) → 窗口过程收到 wMsg：wParam=套接字句柄；LOWORD(lParam)=事件（WSAGETSELECTEVENT）；HIWORD(lParam)=错误码（WSAGETSELECTERROR）。调用后套接字自动非阻塞。",
+      "example": {
+        "stem": "WSAAsyncSelect 的窗口回调函数里：① wParam 是什么？② 低 16 位（事件类型）用什么宏取？③ 高 16 位（错误码）用什么宏取？",
+        "steps": [
+          "wParam：发生网络事件的那个套接字句柄",
+          "低 16 位：WSAGETSELECTEVENT(lParam)",
+          "高 16 位：WSAGETSELECTERROR(lParam)"
+        ],
+        "answer": "① 套接字句柄　② WSAGETSELECTEVENT(lParam)　③ WSAGETSELECTERROR(lParam)",
+        "src": {
+          "from": "原题",
+          "file": "打印店-计算机网络基础重点.docx",
+          "page": 1,
+          "quote": "wParam参数为发生网络事件套接字ID，lParam参数为网络消息事件类型或错误代码",
+          "checked": true
+        }
+      },
+      "real": {
+        "stem": "简答：WSAAsyncSelect 模型的使用步骤（基本过程）。",
+        "answer": "① 创建窗口、注册自定义消息；② socket 创建套接字；③ bind / listen（服务端）或 connect（客户端）；④ 调 WSAAsyncSelect 登记感兴趣的事件；⑤ 在窗口过程里按 WSAGETSELECTEVENT(lParam) 的返回值分派事件，做 accept / recv / send / closesocket。",
+        "src": {
+          "from": "原题",
+          "file": "打印店-计算机网络基础重点.docx",
+          "page": 1,
+          "quote": "WSAAsyncSelect模型使用基本过程。",
+          "checked": true
+        }
+      },
+      "try": {
+        "stem": "用你自己的话讲一句：为什么 WSAAsyncSelect 不用在 recv 那里死等？",
+        "answer": "因为把套接字交给窗口消息了：有数据时系统往窗口发 wMsg，窗口过程里的 FD_READ 分支才去 recv。",
+        "steps": [
+          "「登记事件」而不是「原地轮询」",
+          "消息来了才处理"
+        ]
+      }
+    },
+    {
+      "id": "l13",
+      "type": "lesson",
+      "topic": "t15",
+      "minutes": 10,
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "TCP分段计算。如发送用户数据5000，分为多少段，每段长度多少？",
+        "checked": true
+      },
+      "one": "TCP 分段在运输层：按 MSS 1460 把字节流切成段；UDP 自己不分，交给 IP 层分片：每片数据 1480。两个数差 20——TCP 段头 20 字节，UDP 自己 8 字节头 + IP 头 20 字节。",
+      "why": "以太网 MTU 是 1500 字节，意思是 IP 数据报总长（含 IP 首部）最多 1500。TCP 段：20 字节 IP 首部 + 20 字节 TCP 首部 = 40，所以一段最多装 1460 字节数据（MSS）。5000 → 1460×3=4380，剩 620 → 4 段：1460、1460、1460、620。为什么 TCP 要在运输层分段？TCP 是面向字节流的，它按 MSS 主动把字节流切成合适的段，加上 TCP 头后正好不超过 MTU，IP 层就不用再分片。如果让 IP 分片：每个分片都要带 20 字节 IP 首部，丢了任意一片整个数据报就要重来，效率低。UDP：UDP 首部 8 字节，IP 首部 20 字节，所以一片最多带 1480 字节数据。5000 字节数据加上 8 字节 UDP 首部 = 5008；5008 / 1480 = 3 余 568 → 4 片：1480、1480、1480、568。每片都有自己的 20 字节 IP 首部，只有第一片里有 UDP 首部。另外：UDP 最大数据长度 = 65535 − 20 − 8 = 65507 字节（IP 总长度字段 16 位，最大 65535）。127.0.0.1 是本地环回测试地址。",
+      "memo": "TCP 5000 → 1460×3+620 = 4 段；UDP 5000 → (5000+8)=5008 → 1480×3+568 = 4 片；UDP 最大 65535−20−8=65507；127.0.0.1 = 本地环回地址",
+      "example": {
+        "stem": "发送用户数据 5000 字节，TCP 使用 MSS 1460：分成多少段？每段数据长度多少？",
+        "steps": [
+          "5000 ÷ 1460 = 3 余 620",
+          "3 个满段各 1460，最后一个段 620",
+          "一共 4 段：1460、1460、1460、620"
+        ],
+        "answer": "4 段：1460、1460、1460、620",
+        "src": {
+          "from": "原题",
+          "file": "打印店-计算机网络基础重点.docx",
+          "page": 1,
+          "quote": "5000 / 1460 = 3 ....620，所以分成4段，前三段1460，最后一段620。",
+          "checked": true
+        }
+      },
+      "real": {
+        "stem": "发送用户数据 5000 字节，UDP：IP 层分成多少个分组？每组的数据长度是多少？",
+        "steps": [
+          "5000 + 8（UDP 首部）= 5008",
+          "5008 ÷ 1480 = 3 余 568",
+          "4 片：1480、1480、1480、568"
+        ],
+        "answer": "4 片：1480、1480、1480、568（每组数据不含 20 字节 IP 首部）",
+        "src": {
+          "from": "原题",
+          "file": "打印店-计算机网络基础重点.docx",
+          "page": 1,
+          "quote": "5000+8=5008  5008 / 1480 = 3 ....568，所以分成4片，前三组1480，最后一组568。",
+          "checked": true
+        }
+      },
+      "try": {
+        "stem": "换个数字：发送用户数据 3000 字节。TCP 分几段、每段多长？UDP 分几片、每片多长？",
+        "answer": "TCP：3000=1460+1460+80 → 3 段（1460、1460、80）。UDP：3000+8=3008=1480×2+48 → 3 片（1480、1480、48）。",
+        "steps": [
+          "TCP：3000 ÷ 1460 = 2 余 80",
+          "UDP：3000+8=3008；3008 ÷ 1480 = 2 余 48"
+        ]
+      }
+    },
+    {
+      "id": "l14",
+      "type": "lesson",
+      "topic": "t17",
+      "minutes": 10,
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "曼彻斯特编码、差分曼彻斯特编码　会考选择题，参考测试题中的题型",
+        "checked": true
+      },
+      "one": "曼彻斯特看「中间那一下跳变」，差分曼彻斯特看「位开头有没有跳变」；混合调制先数清状态数（振幅×相位），再用 2W 算波特率、乘 log₂状态数 得比特率。",
+      "why": "曼彻斯特编码：每一个比特的中间一定有一次跳变，既当数据又当时钟。比如约定低→高表示 1、高→低表示 0（方向看题目怎么说）。差分曼彻斯特编码：每一位中间也必跳变（时钟），但数据看每一位开始处：位开始时有跳变 = 0，没有跳变 = 1（也是常见约定，一切以题目为准）。两种编码的码元速率都等于数据率的 2 倍。混合调制：先把状态数数出来，2 种振幅 × 4 种相位 = 8 种状态，每个码元能带 log₂8 = 3 个比特。带宽 W=5kHz 时，码元速率（波特率） = 2W = 2×5k = 10000 波特；比特率 = 10000 × 3 = 30000 bps = 30 kbps。注意打印店那份把「波特率」的答案写成了 30 bps——30 kbps 是比特率；题目问波特率，应写 10000 波特（10 k Baud）。",
+      "memo": "曼彻斯特：每位中间必跳变；差分曼彻斯特：中间必跳变 + 位开始有跳变=0、无跳变=1（按题约定）；混合调制：n=振幅×相位，波特率=2W，比特率=2W·log₂n。",
+      "example": {
+        "stem": "某通信链路的带宽为 5kHz，采用 2 振幅 4 相位调制，则该链路的波特率是 ______。",
+        "steps": [
+          "状态数 n = 2 × 4 = 8，每码元 3 比特（log₂8 = 3）",
+          "波特率 = 2W = 2 × 5kHz = 10000 波特",
+          "比特率 = 10000 × 3 = 30 kbps（不是波特率）"
+        ],
+        "answer": "10000 波特（10 k Baud）；比特率 30 kbps",
+        "src": {
+          "from": "原题",
+          "file": "打印店-计算机网络基础重点.docx",
+          "page": 1,
+          "quote": "若某通信链路的带宽为5kHz，采⽤2振幅4相位调制，则该链路的波特率是……",
+          "checked": true
+        }
+      },
+      "real": {
+        "stem": "（选择）关于曼彻斯特编码和差分曼彻斯特编码，下列说法正确的是：",
+        "options": [
+          "A．两种编码每一位中间都不跳变",
+          "B．两种编码每一位中间都会跳变；差分曼彻斯特还看位开始处有没有跳变来区分 0/1",
+          "C．曼彻斯特编码只需要看位开始处有没有跳变，和中间无关",
+          "D．差分曼彻斯特编码不需要时钟信号，所以位中间不跳变"
+        ],
+        "answer": "B",
+        "steps": [
+          "两种编码的「中间必跳变」都是做时钟用",
+          "区别在于：曼彻斯特用中间跳变的方向表示 0/1，差分曼彻斯特用位开始处有没有跳变表示 0/1"
+        ],
+        "src": {
+          "from": "自编",
+          "file": "",
+          "page": 0,
+          "quote": "",
+          "checked": true
+        }
+      },
+      "try": {
+        "stem": "换个数字：带宽 4kHz、4 振幅 2 相位。波特率、比特率各是多少？",
+        "answer": "n=4×2=8 → 每码元 3 比特；波特率 2W=8000 波特；比特率 8000×3=24 kbps。",
+        "steps": [
+          "状态数 8，log₂8=3",
+          "2W=8000",
+          "8000×3=24000"
+        ]
+      }
+    },
+    {
+      "id": "q35",
+      "type": "q",
+      "topic": "t14",
+      "form": "填空",
+      "level": "写",
+      "code": true,
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "47、【填空客观题（自动批阅）】（36分）",
+        "checked": true
+      },
+      "stem": "#include <iostream>\nusing namespace std;\n#include <WinSock2.h>\n#pragma comment(lib,\"WS2_32.lib\")\n#include <WS2tcpip.h>\nconst int PORT = 8000;\nconst char *IP = \"127.0.0.1\";\nconst int MSG_SIZE = 1024;\nSOCKET sListen;  //用于监听客户端连接的套接字\nSOCKET sClient;  //用于和客户端保持长连接的套接字\nint main(){\n    WSADATA wsaData;\n    if (WSAStartup (____(1)____(2, 2), &wsaData) != 0){\n        cout<<\"WSAStartup调用失败\"<<endl;\n    }\n    sListen = socket (____(2)____, ____(3)____, 0);\n    sockaddr_in serverAddr;\n    serverAddr.____(4)____ = AF_INET;\n    serverAddr.sin_port = ____(5)____ (PORT);\n    serverAddr.sin_addr.s_addr = ____(6)____;\n    ____(7)____ (sListen, (const sockaddr *)&serverAddr, sizeof (serverAddr));\n    ____(8)____ (sListen, 5);\n    sockaddr_in remoteAddr;\n    int nAddrLen = ____(9)____ (remoteAddr);\n    sClient = accept (____(10)____, (sockaddr *)&remoteAddr, &nAddrLen);\n    char buf[20]={0};\n    ____(11)____(AF_INET,&remoteAddr.sin_addr,buf,sizeof(buf));\n    cout << \"接收到新连接,来自IP:\" << buf << \",端口:\" << ____(12)____(remoteAddr.sin_port) << endl;\n}",
+      "answer": "（1）MAKEWORD　（2）AF_INET　（3）SOCK_STREAM　（4）sin_family　（5）htons　（6）INADDR_ANY　（7）bind　（8）listen　（9）sizeof　（10）sListen　（11）inet_ntop　（12）ntohs",
+      "steps": [
+        "WSAStartup 第一个参数是版本号，用 MAKEWORD(2,2)",
+        "socket(AF_INET, SOCK_STREAM, 0)：地址族 + 流式套接字",
+        "serverAddr：sin_family=AF_INET；sin_port=htons(PORT)；sin_addr.s_addr=INADDR_ANY",
+        "bind 绑地址 → listen 开始监听 → accept 从监听套接字 sListen 上接客",
+        "inet_ntop 把二进制 IP 转成字符串；ntohs 把端口从网络序转回主机序"
+      ],
+      "points": [
+        {
+          "label": "（1）",
+          "keywords": "MAKEWORD"
+        },
+        {
+          "label": "（2）",
+          "keywords": "AF_INET"
+        },
+        {
+          "label": "（3）",
+          "keywords": "SOCK_STREAM"
+        },
+        {
+          "label": "（4）",
+          "keywords": "sin_family"
+        },
+        {
+          "label": "（5）",
+          "keywords": "htons"
+        },
+        {
+          "label": "（6）",
+          "keywords": "INADDR_ANY"
+        },
+        {
+          "label": "（7）",
+          "keywords": "bind"
+        },
+        {
+          "label": "（8）",
+          "keywords": "listen"
+        },
+        {
+          "label": "（9）",
+          "keywords": "sizeof"
+        },
+        {
+          "label": "（10）",
+          "keywords": "sListen"
+        },
+        {
+          "label": "（11）",
+          "keywords": "inet_ntop"
+        },
+        {
+          "label": "（12）",
+          "keywords": "ntohs"
+        }
+      ],
+      "pitfall": "accept 的第一个参数是监听套接字 sListen，不是 sClient；端口进出都要转：htons 填进去，ntohs 读出来。"
+    },
+    {
+      "id": "q36",
+      "type": "q",
+      "topic": "t14",
+      "form": "填空",
+      "level": "认",
+      "src": {
+        "from": "自编",
+        "file": "",
+        "page": 0,
+        "quote": "",
+        "checked": true
+      },
+      "stem": "TCP 客户端从建套接字到关套接字，按顺序要调 5 个 Winsock 函数：① ____　② 发起连接 ____　③ 发数据 ____　④ 收数据 ____　⑤ 关套接字 ____。",
+      "answer": "① socket　② connect　③ send　④ recv　⑤ closesocket",
+      "steps": [
+        "客户端不 bind：connect 的时候操作系统自动分配一个临时端口",
+        "connect 成功时完成了三次握手，之后才能 send/recv"
+      ],
+      "pitfall": "connect 是客户端专用；服务端那边对应的是 listen + accept。"
+    },
+    {
+      "id": "q37",
+      "type": "q",
+      "topic": "t14",
+      "form": "简答",
+      "level": "写",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "说明服务端必须调用bind绑定，客户端不需要调用bind绑定原理",
+        "checked": true
+      },
+      "stem": "服务端为什么必须调用 bind，客户端可以不调用 bind？",
+      "answer": "服务端的地址和端口要固定、公开，客户端才知道该往哪里连，所以服务端要用 bind 把套接字绑到约定的端口上，然后 listen 等着。客户端只要主动 connect 过去，操作系统会在 connect 时自动给它分配一个临时端口（本机地址也有了），不需要提前 bind；当然客户端也可以 bind，只是没必要。",
+      "points": [
+        {
+          "label": "服务端",
+          "keywords": "端口固定/公开，客户端才知道连哪里"
+        },
+        {
+          "label": "客户端",
+          "keywords": "connect 时由操作系统自动分配临时端口"
+        }
+      ],
+      "pitfall": "「客户端不能 bind」是错的——可以 bind，只是没必要。"
+    },
+    {
+      "id": "q38",
+      "type": "q",
+      "topic": "t14",
+      "form": "简答",
+      "level": "写",
+      "src": {
+        "from": "自编",
+        "file": "",
+        "page": 0,
+        "quote": "",
+        "checked": true
+      },
+      "stem": "写 TCP 客户端时，调用 connect 之前要给 sockaddr_in 填哪三项？每项用什么函数或常量（怎么得到值）？",
+      "answer": "① sin_family = AF_INET（地址族）；② sin_port = htons(端口号)（转网络字节序）；③ sin_addr：inet_pton(AF_INET, \"127.0.0.1\", &addr.sin_addr) 把点分 IP 字符串转成二进制填进去。然后 connect(s, (sockaddr*)&addr, sizeof(addr))。",
+      "points": [
+        {
+          "label": "sin_family",
+          "keywords": "AF_INET"
+        },
+        {
+          "label": "sin_port",
+          "keywords": "htons"
+        },
+        {
+          "label": "sin_addr",
+          "keywords": "inet_pton 把字符串转二进制"
+        }
+      ],
+      "pitfall": "sin_addr 不能直接 = \"127.0.0.1\"：它是 32 位二进制（in_addr 结构）。"
+    },
+    {
+      "id": "q39",
+      "type": "q",
+      "topic": "t15",
+      "form": "计算",
+      "level": "认",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "TCP分段计算。如发送用户数据5000，分为多少段，每段长度多少？",
+        "checked": true
+      },
+      "stem": "发送用户数据 5000 字节，TCP 使用 MSS 1460 字节：要分成多少段？每段的数据长度是多少？",
+      "answer": "4 段：1460、1460、1460、620 字节。",
+      "steps": [
+        "5000 ÷ 1460 = 3 余 620",
+        "前 3 段各 1460 字节，最后一个段 620 字节",
+        "共 4 段"
+      ],
+      "points": [
+        {
+          "label": "段数",
+          "keywords": "4 段"
+        },
+        {
+          "label": "长度",
+          "keywords": "1460、1460、1460、620"
+        }
+      ],
+      "pitfall": "别写成 1460 一整段凑成 3 段就完；剩下的 620 也要占一段。"
+    },
+    {
+      "id": "q40",
+      "type": "q",
+      "topic": "t15",
+      "form": "计算",
+      "level": "认",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "UDP分片计算。如发送用户数据5000，网络层分为多少分组，每组长度多少？",
+        "checked": true
+      },
+      "stem": "发送用户数据 5000 字节，用 UDP 发送：IP 层要分成多少个分组（片）？每组的数据长度是多少？（每组数据不含 20 字节 IP 首部）",
+      "answer": "4 片：1480、1480、1480、568 字节。",
+      "steps": [
+        "5000 + 8（UDP 首部）= 5008",
+        "5008 ÷ 1480 = 3 余 568（1480 = 1500 − 20 IP 首部）",
+        "3 片 1480，最后一片 568"
+      ],
+      "points": [
+        {
+          "label": "加 UDP 首部",
+          "keywords": "5000+8=5008"
+        },
+        {
+          "label": "每片数据上限",
+          "keywords": "1480"
+        },
+        {
+          "label": "结果",
+          "keywords": "4 片：1480、1480、1480、568"
+        }
+      ],
+      "pitfall": "别忘了加 8 字节 UDP 首部；分片只发生在 IP 层，所以上限是 1480 不是 1460。"
+    },
+    {
+      "id": "q41",
+      "type": "q",
+      "topic": "t15",
+      "form": "填空",
+      "level": "认",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "UDP允许最大发送的数据长度为65507字节。",
+        "checked": true
+      },
+      "stem": "UDP 允许发送的最大数据长度是 ____ 字节。",
+      "answer": "65507",
+      "steps": [
+        "IP 数据报总长度字段 16 位 → 最大 65535",
+        "65535 − 20（IP 首部）− 8（UDP 首部）= 65507"
+      ],
+      "pitfall": "65535 是 IP 总长，不是 UDP 数据长度；要减掉两个首部。"
+    },
+    {
+      "id": "q42",
+      "type": "q",
+      "topic": "t15",
+      "form": "填空",
+      "level": "认",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "127.0.0.1是作为本地环回测试地址。",
+        "checked": true
+      },
+      "stem": "____ 是本地环回测试地址（本机自己发给自己）。",
+      "answer": "127.0.0.1",
+      "steps": [
+        "127.0.0.0/8 整个都是环回地址段，最常用 127.0.0.1"
+      ],
+      "pitfall": "不是 0.0.0.0（那是 INADDR_ANY，泛指本机所有网卡地址）；不是 255.255.255.255（广播）。"
+    },
+    {
+      "id": "q43",
+      "type": "q",
+      "topic": "t16",
+      "form": "填空",
+      "level": "写",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "通过WSAGETSELECTEVENT(lParam)获取网络消息事件类型，通过WSAGETSELECTERRORT(lParam)获取错误代码",
+        "checked": true
+      },
+      "stem": "WSAAsyncSelect 的窗口回调函数里：wParam 是 ____；lParam 的低 16 位（事件类型）用 ____(lParam) 取，高 16 位（错误码）用 ____(lParam) 取。",
+      "answer": "发生网络事件的套接字句柄；WSAGETSELECTEVENT；WSAGETSELECTERROR",
+      "steps": [
+        "wParam = 哪个套接字",
+        "低 16 位 = 事件类型：WSAGETSELECTEVENT(lParam)",
+        "高 16 位 = 错误码：WSAGETSELECTERROR(lParam)"
+      ],
+      "pitfall": "打印店那份写成 WSAGETSELECTERRORT（多一个 T，是笔误），正确的宏是 WSAGETSELECTERROR。"
+    },
+    {
+      "id": "q44",
+      "type": "q",
+      "topic": "t16",
+      "form": "简答",
+      "level": "写",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "WSAAsyncSelect模型的工作原理及优缺点",
+        "checked": true
+      },
+      "stem": "WSAAsyncSelect 模型的工作原理是什么？有哪些优缺点？",
+      "answer": "原理：把套接字和一个窗口句柄绑定，调 WSAAsyncSelect(s, hWnd, wMsg, 事件掩码) 登记感兴趣的事件（FD_READ、FD_ACCEPT、FD_WRITE、FD_CLOSE 等）；套接字自动变成非阻塞。有事件时系统给窗口发 wMsg 消息，窗口过程用 wParam 取套接字、WSAGETSELECTEVENT(lParam) 取事件、WSAGETSELECTERROR(lParam) 取错误码，再 switch 分派 accept / recv / send / closesocket。优点：单线程、事件驱动，不用轮询，不用多线程。缺点：依赖窗口消息机制（只能在 Windows 窗口程序里用）；所有事件都在同一个窗口过程串行处理，处理慢了会堵住其他事件；连接数量大时性能差。",
+      "points": [
+        {
+          "label": "原理",
+          "keywords": "套接字绑定窗口；事件来了发窗口消息 wMsg；非阻塞"
+        },
+        {
+          "label": "参数",
+          "keywords": "wParam=套接字；WSAGETSELECTEVENT(lParam)=事件；WSAGETSELECTERROR(lParam)=错误"
+        },
+        {
+          "label": "优点",
+          "keywords": "单线程、事件驱动、不用轮询"
+        },
+        {
+          "label": "缺点",
+          "keywords": "依赖窗口消息；同窗口串行处理；连接多时性能差"
+        }
+      ],
+      "pitfall": "别只说「非阻塞」：WSAAsyncSelect 的关键是「用窗口消息通知」，所以必须有窗口和消息循环。"
+    },
+    {
+      "id": "q45",
+      "type": "q",
+      "topic": "t17",
+      "form": "计算",
+      "level": "写",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "若某通信链路的带宽为5kHz，采⽤2振幅4相位调制，则该链路的波特率是……",
+        "checked": true
+      },
+      "stem": "某通信链路带宽 5kHz，采用 2 振幅 4 相位调制。该链路的波特率是多少？比特率是多少？",
+      "answer": "波特率 2W = 2×5k = 10000 波特（10 k Baud）；状态数 2×4=8，每码元 log₂8=3 比特；比特率 = 10000×3 = 30000 bps = 30 kbps。",
+      "steps": [
+        "状态数 n = 2 振幅 × 4 相位 = 8",
+        "每码元比特数 = log₂8 = 3",
+        "波特率（码元速率）= 2W = 2×5kHz = 10000 波特",
+        "比特率 = 10000 × 3 = 30 kbps"
+      ],
+      "points": [
+        {
+          "label": "状态数",
+          "keywords": "2×4=8，log₂8=3"
+        },
+        {
+          "label": "波特率",
+          "keywords": "2W=10000 波特"
+        },
+        {
+          "label": "比特率",
+          "keywords": "30 kbps"
+        }
+      ],
+      "pitfall": "打印店那份把 30 bps 写成「波特率」的答案了：30 kbps 是比特率；题目问波特率要写 10000 波特。"
+    },
+    {
+      "id": "q46",
+      "type": "q",
+      "topic": "t17",
+      "form": "选择",
+      "level": "认",
+      "src": {
+        "from": "自编",
+        "file": "",
+        "page": 0,
+        "quote": "",
+        "checked": true
+      },
+      "stem": "关于曼彻斯特编码和差分曼彻斯特编码，下列说法正确的是（　）。",
+      "options": [
+        "A．两种编码每一位中间都不跳变",
+        "B．两种编码每一位中间都跳变；差分曼彻斯特还看位开始处有没有跳变来区分 0/1",
+        "C．曼彻斯特编码只看位开始处的跳变，中间不跳变",
+        "D．差分曼彻斯特编码不需要时钟，所以位中间不跳变"
+      ],
+      "answer": "B",
+      "steps": [
+        "曼彻斯特：每一位中间必有一次跳变，既作数据又作时钟",
+        "差分曼彻斯特：中间也必跳变，数据看位开始处：有跳变=0，无跳变=1（按题目约定）"
+      ],
+      "distractor": {
+        "option": "A",
+        "why": "两种编码的位中间都必须跳变（这是它们能自带时钟的原因）。"
+      }
+    },
+    {
+      "id": "q47",
+      "type": "q",
+      "topic": "t17",
+      "form": "简答",
+      "level": "写",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "路由表与转发表的区别是什么",
+        "checked": true
+      },
+      "stem": "路由表与转发表的区别是什么？",
+      "answer": "路由表是控制层面的：由路由协议（RIP、OSPF）计算、维护，表项是「目的网络 + 掩码 + 下一跳 + 接口 + 度量（跳数等）」，用来算出到目的网络的最优路径。转发表是数据转发层面用的：由路由表生成（可以看作路由表经过优化后的结果），收到分组时按目的 IP 查表，直接得到「下一跳 / 出接口」，马上转出去。一句话：路由表负责「算路」，转发表负责「查表转发」。",
+      "points": [
+        {
+          "label": "路由表",
+          "keywords": "路由协议计算生成；目的网络+下一跳+度量；控制层面"
+        },
+        {
+          "label": "转发表",
+          "keywords": "由路由表生成；按目的 IP 查表得到下一跳/出接口；数据转发层面"
+        },
+        {
+          "label": "关系",
+          "keywords": "路由表算路，转发表转发"
+        }
+      ],
+      "pitfall": "别说成「路由表是路由器的，转发表是交换机的」——路由器也有转发表。"
+    },
+    {
+      "id": "q48",
+      "type": "q",
+      "topic": "t17",
+      "form": "简答",
+      "level": "写",
+      "src": {
+        "from": "自编",
+        "file": "",
+        "page": 0,
+        "quote": "",
+        "checked": true
+      },
+      "stem": "eNSP 中交换机 VLAN 的三种端口类型 Access、Trunk、Hybrid 各是做什么的（各自收、发帧时对 VLAN 标签怎么处理）？",
+      "answer": "Access：接终端主机，只属于 1 个 VLAN；收帧打上这个 VLAN 的 tag，发帧去掉 tag。Trunk：交换机之间的干道，可以允许多个 VLAN 的帧通过（带 802.1Q 标签）；默认 PVID 为 VLAN 1，收到无标签的帧会归到 PVID。Hybrid：也是干道，但可以指定哪些 VLAN 的帧带 tag 通过、哪些不带 tag（比 Trunk 灵活，可以接主机也可接交换机）。",
+      "points": [
+        {
+          "label": "Access",
+          "keywords": "只属一个 VLAN；接主机；收发去 tag"
+        },
+        {
+          "label": "Trunk",
+          "keywords": "交换机间；多 VLAN；带 tag"
+        },
+        {
+          "label": "Hybrid",
+          "keywords": "多 VLAN；可指定某些 VLAN 带 tag / 不带 tag"
+        }
+      ],
+      "pitfall": "Trunk 默认只允许 VLAN 1 通过，要手动 allow-pass 别的 VLAN；Hybrid 的区别就是「能配哪些不带标签」。"
+    },
+    {
+      "id": "q49",
+      "type": "q",
+      "topic": "t17",
+      "form": "简答",
+      "level": "写",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "MAC地址与IP地址的区别是什么",
+        "checked": true
+      },
+      "stem": "MAC 地址与 IP 地址的区别是什么？",
+      "answer": "IP 地址是网络层的逻辑地址，32 位（IPv4），由管理员/DHCP 分配，世界上唯一标识一台主机；放在 IP 数据报的首部。MAC 地址是数据链路层的物理地址（硬件地址），48 位，通常出厂就固定，用来在本地链路上寻址；放在 MAC 帧的首部。数据跨网络时 IP 地址端到端不变，但每一跳的源/目的 MAC 地址都会换成那一段链路的地址。",
+      "points": [
+        {
+          "label": "IP",
+          "keywords": "网络层；32 位；逻辑地址；放在 IP 首部"
+        },
+        {
+          "label": "MAC",
+          "keywords": "数据链路层；48 位；硬件地址；放在 MAC 帧首部"
+        },
+        {
+          "label": "各自作用",
+          "keywords": "IP 端到端；MAC 每一跳/本地链路"
+        }
+      ],
+      "pitfall": "别写成「MAC 地址是一串 32 位的地址」：MAC 48 位，IPv4 32 位。"
+    },
+    {
+      "id": "q50",
+      "type": "q",
+      "topic": "t17",
+      "form": "计算",
+      "level": "写",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "IPv4地址的等分子网划分--例如公司有一个C类网络地址192.168.10.0，在公司内部部门之间进行IP地址分配，需要划分4个子网",
+        "checked": true
+      },
+      "stem": "公司有一个 C 类网络 192.168.10.0，要等分成 4 个子网给部门用。写出子网掩码，以及 4 个子网的网络地址、可用主机范围、广播地址。",
+      "answer": "子网掩码 255.255.255.192（/26）。①192.168.10.0　可用 .1–.62　广播 .63；②192.168.10.64　可用 .65–.126　广播 .127；③192.168.10.128　可用 .129–.190　广播 .191；④192.168.10.192　可用 .193–.254　广播 .255。",
+      "steps": [
+        "4 个子网 → 借 2 位（2²=4）→ 前缀 /26 → 掩码 255.255.255.192",
+        "块大小 256/4 = 64：0、64、128、192",
+        "每个子网 64 个地址：网络地址是全 0，广播是全 1，可用的在中间（62 个）"
+      ],
+      "points": [
+        {
+          "label": "掩码",
+          "keywords": "255.255.255.192（/26）"
+        },
+        {
+          "label": "4 个网络地址",
+          "keywords": "0、64、128、192"
+        },
+        {
+          "label": "可用范围与广播",
+          "keywords": ".1–.62/.63；.65–.126/.127；.129–.190/.191；.193–.254/.255"
+        }
+      ],
+      "pitfall": "每个子网的广播地址是「下一个子网的网络地址 − 1」：.63、.127、.191、.255。"
+    },
+    {
+      "id": "q51",
+      "type": "q",
+      "topic": "t17",
+      "form": "计算",
+      "level": "认",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "某主机的IP地址为192.168.5.140，子网掩码为255.255.255.224，则该主机所属子网的地址是",
+        "checked": true
+      },
+      "stem": "某主机 IP 为 192.168.5.140，子网掩码 255.255.255.224，该主机所属的子网地址是（　）。",
+      "answer": "192.168.5.128",
+      "steps": [
+        "140 = 10001100，224 = 11100000",
+        "按位与：10001100 & 11100000 = 10000000 = 128",
+        "子网地址 192.168.5.128"
+      ],
+      "points": [
+        {
+          "label": "算法",
+          "keywords": "IP 与掩码按位与"
+        },
+        {
+          "label": "结果",
+          "keywords": "192.168.5.128"
+        }
+      ],
+      "pitfall": "224 是 /27（块大小 32）：128–159 这一段；128 不是主机地址是网络地址。"
+    },
+    {
+      "id": "q52",
+      "type": "q",
+      "topic": "t17",
+      "form": "计算",
+      "level": "写",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "某C类网络需划分为6个子网，且每个子网至少可容纳30台主机，则应使用的子网掩码是",
+        "checked": true
+      },
+      "stem": "某 C 类网络需划分 6 个子网，且每个子网至少能容纳 30 台主机，应使用什么子网掩码？",
+      "answer": "255.255.255.224（/27）。",
+      "steps": [
+        "6 个子网：2² < 6 ≤ 2³ → 借 3 位子网号",
+        "主机号剩 5 位 → 2⁵−2 = 30 台 ≥ 30 ✓",
+        "掩码 = 11111111.11111111.11111111.11100000 = 255.255.255.224"
+      ],
+      "points": [
+        {
+          "label": "借位",
+          "keywords": "借 3 位 → 8 个子网 ≥6"
+        },
+        {
+          "label": "主机数",
+          "keywords": "2⁵−2=30≥30"
+        },
+        {
+          "label": "掩码",
+          "keywords": "255.255.255.224"
+        }
+      ],
+      "pitfall": "借 2 位只有 4 个子网 < 6，不够；借 3 位才够，同时主机数刚好 30。"
+    },
+    {
+      "id": "q53",
+      "type": "q",
+      "topic": "t17",
+      "form": "计算",
+      "level": "写",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "给C类网络211.168.10.0划分5个子网，如设备支持0子网和广播子网",
+        "checked": true
+      },
+      "stem": "给 C 类网络 211.168.10.0 划分 5 个子网（支持 0 子网）。写出子网掩码和 5 个子网的网络地址与可用地址范围。",
+      "answer": "掩码 255.255.255.224（/27）。①211.168.10.0，可用 .1–.30，广播 .31；②211.168.10.32，可用 .33–.62，广播 .63；③211.168.10.64，可用 .65–.94，广播 .95；④211.168.10.96，可用 .97–.126，广播 .127；⑤211.168.10.128，可用 .129–.158，广播 .159。",
+      "steps": [
+        "2²<5≤2³ → 借 3 位 → 主机 5 位 → 2⁵−2=30 台",
+        "掩码 255.255.255.224，块大小 32：0、32、64、96、128",
+        "每个子网：网络地址全 0 + 1 起，广播是全 1，可用中间"
+      ],
+      "points": [
+        {
+          "label": "掩码",
+          "keywords": "255.255.255.224"
+        },
+        {
+          "label": "5 个网络",
+          "keywords": "0、32、64、96、128"
+        },
+        {
+          "label": "可用范围",
+          "keywords": ".1–.30、.33–.62、.65–.94、.97–.126、.129–.158"
+        }
+      ],
+      "pitfall": "题目说支持 0 子网，才能把 211.168.10.0 当第一个子网的网络地址。"
+    },
+    {
+      "id": "q54",
+      "type": "q",
+      "topic": "t17",
+      "form": "填空",
+      "level": "认",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "网络层的协议包括IP、ICMP、ARP等，ARP地址用于把IP地址转换为MAC地址。",
+        "checked": true
+      },
+      "stem": "网络层的协议有 IP、ICMP、____ 等；ARP 的作用是把 ____ 地址转换为 ____ 地址。",
+      "answer": "ARP；IP；MAC（物理）",
+      "steps": [
+        "ARP：地址解析协议，看 IP 找 MAC",
+        "ICMP：控制消息（ping、目的不可达、超时）"
+      ],
+      "pitfall": "ARP 算网络层协议（印刷教材的归类），别答成传输层。"
+    },
+    {
+      "id": "q55",
+      "type": "q",
+      "topic": "t17",
+      "form": "填空",
+      "level": "认",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "使用了距离向量算法的路由协议是RIP,使用了Dijkstra最短路径选择算法的路由协议是OSPF",
+        "checked": true
+      },
+      "stem": "使用距离向量算法的路由协议是 ____；使用 Dijkstra 最短路径算法的路由协议是 ____。",
+      "answer": "RIP；OSPF",
+      "steps": [
+        "RIP：距离向量，最多 16 跳（16=不可达）",
+        "OSPF：链路状态，用 Dijkstra 算法（SPF）"
+      ],
+      "pitfall": "别弄反：RIP 是「听邻居说」，OSPF 是「画全图（链路状态）自己算」。"
+    },
+    {
+      "id": "q56",
+      "type": "q",
+      "topic": "t9",
+      "form": "简答",
+      "level": "写",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "对于SYN、ACK、PSH、FIN等标志位的理解",
+        "checked": true
+      },
+      "stem": "TCP 首部里的 SYN、ACK、PSH、FIN 四个标志位各自是什么含义？",
+      "answer": "SYN：同步位，用于建立连接（SYN=1 表示连接请求/接受），同时初始化带随机初值的序号。ACK：确认位，ACK=1 时确认号字段才有效，表示已收到对方的数据。PSH：推送位，提示接收方尽快把数据交给应用层，不要等缓存满。FIN：结束位，表示发送方已经没有数据要发了，请求释放连接。",
+      "points": [
+        {
+          "label": "SYN",
+          "keywords": "同步编号，建立连接"
+        },
+        {
+          "label": "ACK",
+          "keywords": "确认号有效"
+        },
+        {
+          "label": "PSH",
+          "keywords": "尽快交应用层"
+        },
+        {
+          "label": "FIN",
+          "keywords": "没有数据了，请求释放连接"
+        }
+      ],
+      "pitfall": "ACK 这个标志位和「确认号」字段是两件事；握手时 SYN 报文也可以同时带 ACK。"
+    },
+    {
+      "id": "q57",
+      "type": "q",
+      "topic": "t10",
+      "form": "计算",
+      "level": "认",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "TCP发送一段数据报，其序号是100，长度为200字节，如果正确到达，接收方对其确认的序号为（300）。",
+        "checked": true
+      },
+      "stem": "TCP 发送一段数据报，序号是 100，长度为 200 字节，如果正确到达，接收方对其确认的序号为 ____。",
+      "answer": "300",
+      "steps": [
+        "确认号 = 下一个期望收到的字节序号",
+        "100 + 200 = 300（序号 100 的报文，占了 100～299 共 200 个字节）"
+      ],
+      "pitfall": "确认号是「下一个要收的字节」，不是「刚收到的最后一个字节」。所以是 300，不是 299。"
+    },
+    {
+      "id": "q58",
+      "type": "q",
+      "topic": "t15",
+      "form": "简答",
+      "level": "写",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "TCP字节流分段机制（说明TCP为什么要在运输层分段而不是交给网络层去分片）",
+        "checked": true
+      },
+      "stem": "TCP 字节流的分段机制：为什么 TCP 要在运输层分段，而不是交给网络层去分片？",
+      "answer": "TCP 是面向字节流的，它按 MSS 把字节流切成段，每段加上 TCP 首部（20 字节）后交给 IP，加上 IP 首部正好不超过以太网 MTU（1500）：1500−20−20=1460。这样 IP 层不需要再分片。若交给 IP 分片：每个分片都要加 20 字节 IP 首部（开销大），分片可能在中间路由器发生，目的主机要等到所有分片到齐才能拼起来；只要丢一片，整个数据报就废，而 IP 不负责重传，只能由 TCP 把整份数据重发，代价很高。所以在运输层按 MSS 分段可以从源头避免分片。",
+      "points": [
+        {
+          "label": "TCP",
+          "keywords": "面向字节流；按 MSS=1460 切段；加上首部后 ≤ MTU 不用 IP 分片"
+        },
+        {
+          "label": "IP 分片缺点",
+          "keywords": "每片带 IP 首部；丢一片整个数据报报废；主机组装等待；重传代价大"
+        }
+      ],
+      "pitfall": "「IP 不能分片」是错的：IP 可以分片，只是代价大，TCP 想避免它。"
+    },
+    {
+      "id": "c8",
+      "type": "card",
+      "topic": "t14",
+      "src": {
+        "from": "自编",
+        "file": "",
+        "page": 0,
+        "quote": "",
+        "checked": true
+      },
+      "front": "TCP 服务端从 WSAStartup 到 accept 的函数顺序？",
+      "back": "WSAStartup → socket → bind → listen → accept → recv / send → closesocket → WSACleanup。",
+      "trap": "accept 的第一个参数是监听套接字 sListen，返回值才是 sClient。"
+    },
+    {
+      "id": "c9",
+      "type": "card",
+      "topic": "t14",
+      "src": {
+        "from": "自编",
+        "file": "",
+        "page": 0,
+        "quote": "",
+        "checked": true
+      },
+      "front": "Winsock 的 htons、ntohs、inet_pton、inet_ntop 各在哪一步、干什么用？",
+      "back": "htons：填 sin_port 时主机序→网络序（16 位）｜ntohs：读端口时转回主机序｜inet_pton：字符串 IP → 二进制填 sin_addr｜inet_ntop：二进制 sin_addr → 字符串打印。",
+      "trap": "htons 和 ntohs 是一对；pton 进、ntop 出（p=presentation 字符串）。"
+    },
+    {
+      "id": "c10",
+      "type": "card",
+      "topic": "t15",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "TCP分段计算 … UDP分片计算 … 65507",
+        "checked": true
+      },
+      "front": "1460、1480、65507 这三个数是怎么来的？",
+      "back": "1460 = 1500 − 20（IP 头）− 20（TCP 头），TCP 每段最多装 1460 字节数据（MSS）｜1480 = 1500 − 20，UDP 分片每片最多带 1480 字节数据｜65507 = 65535 − 20 − 8，UDP 数据最大长度。",
+      "trap": "TCP 5000 → 4 段（1460、1460、1460、620）；UDP 5000 → 5000+8=5008 → 4 片（1480、1480、1480、568）。"
+    },
+    {
+      "id": "c11",
+      "type": "card",
+      "topic": "t16",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "wParam参数为发生网络事件套接字ID…WSAGETSELECTEVENT(lParam)",
+        "checked": true
+      },
+      "front": "WSAAsyncSelect 回调里 wParam、lParam 各是什么？怎么取事件和错误码？",
+      "back": "wParam = 发生事件的套接字句柄；lParam 低 16 位 = 事件类型（WSAGETSELECTEVENT(lParam)），高 16 位 = 错误码（WSAGETSELECTERROR(lParam)）。",
+      "trap": "打印店那份写 WSAGETSELECTERRORT 是笔误；正确是 WSAGETSELECTERROR。调用 WSAAsyncSelect 后套接字自动变非阻塞。"
+    },
+    {
+      "id": "c12",
+      "type": "card",
+      "topic": "t17",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "曼彻斯特编码、差分曼彻斯特编码",
+        "checked": true
+      },
+      "front": "曼彻斯特编码和差分曼彻斯特编码的区别？",
+      "back": "两种都是每一位中间必有跳变（带时钟）。曼彻斯特：用中间跳变的方向表示 0/1；差分曼彻斯特：看每一位的「开始处」有没有跳变——有跳变=0，无跳变=1（常见约定，按题目）。",
+      "trap": "两种编码的码元速率都是数据率的 2 倍。"
+    },
+    {
+      "id": "c13",
+      "type": "card",
+      "topic": "t17",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "192.168.10.0 … 划分4个子网",
+        "checked": true
+      },
+      "front": "192.168.10.0 等分 4 个子网：掩码？4 个网络地址、广播地址？",
+      "back": "掩码 255.255.255.192（/26）。网络：.0 / .64 / .128 / .192；广播：.63 / .127 / .191 / .255；各段可用主机 62 个（.1–.62 这种）。",
+      "trap": "4 个子网借 2 位（2²），不是借 3 位（8 个子网）。块大小 64。"
+    },
+    {
+      "id": "c14",
+      "type": "card",
+      "topic": "t17",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "eNSP中交换机vlan配置中三种端口类型Access、Trunk、Hybrid",
+        "checked": true
+      },
+      "front": "VLAN 的三种端口类型 Access、Trunk、Hybrid 各干嘛？",
+      "back": "Access：接主机，只属 1 个 VLAN，收发去 tag｜Trunk：交换机间，多 VLAN 带 802.1Q tag 通过｜Hybrid：多 VLAN，但可以自己指定哪些 VLAN 带 tag、哪些不带 tag 通过。",
+      "trap": "Trunk 默认只让 VLAN 1 通过，要手工放行其他 VLAN。"
+    },
+    {
+      "id": "c15",
+      "type": "card",
+      "topic": "t17",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "路由表与转发表的区别是什么",
+        "checked": true
+      },
+      "front": "路由表与转发表的区别？",
+      "back": "路由表：路由协议（RIP/OSPF）算出、维护，表项有目的网络、下一跳、接口、度量（控制面，算路）｜转发表：由路由表生成，按目的 IP 查「下一跳/出接口」直接转发（数据面，查表）。",
+      "trap": "不是「路由表给路由器、转发表给交换机」——路由器也有转发表。"
+    },
+    {
+      "id": "c16",
+      "type": "card",
+      "topic": "t10",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "TCP发送一段数据报，其序号是100，长度为200字节，如果正确到达，接收方对其确认的序号为（300）",
+        "checked": true
+      },
+      "front": "TCP 发送序号 100、长度 200 字节，正确到达后确认号是？",
+      "back": "300：确认号 = 下一个期望收到的序号 = 100 + 200 = 300。",
+      "trap": "确认号不是「最后一个字节的编号 299」，而是下一个要收的 300。"
+    },
+    {
+      "id": "o4",
+      "type": "outline",
+      "topic": "t14",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "TCP 服务端 … 12 空代码填空",
+        "checked": true
+      },
+      "head": "TCP 服务端 12 空，按顺序背一遍",
+      "points": [
+        "① WSAStartup(MAKEWORD(2,2), &wsaData)　加载 Winsock",
+        "② socket(AF_INET, SOCK_STREAM, 0)　监听套接字",
+        "③ serverAddr.sin_family = AF_INET",
+        "④ sin_port = htons(PORT)　端口转网络序",
+        "⑤ sin_addr.s_addr = INADDR_ANY　本机所有地址",
+        "⑥ bind(sListen, (sockaddr*)&serverAddr, sizeof(serverAddr))",
+        "⑦ listen(sListen, 5)　开始监听",
+        "⑧ int nAddrLen = sizeof(remoteAddr)",
+        "⑨ accept(sListen, (sockaddr*)&remoteAddr, &nAddrLen)",
+        "⑩ inet_ntop(AF_INET, &remoteAddr.sin_addr, buf, sizeof(buf))　打印 IP",
+        "⑪ ntohs(remoteAddr.sin_port)　打印端口",
+        "⑫ 收尾：recv / send → closesocket → WSACleanup"
+      ],
+      "ask": "合上书，从头按顺序把 12 个空填出来；再问自己：为什么 accept 第一个参数不是 sClient？为什么 sin_port 要 htons？"
+    },
+    {
+      "id": "o5",
+      "type": "outline",
+      "topic": "t14",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "从头文件开始，到如何建立TCP（服务端和客户端）或者UDP（服务端和客户端）连接的过程",
+        "checked": true
+      },
+      "head": "四条流程的函数顺序（TCP 服务端 / TCP 客户端 / UDP 服务端 / UDP 客户端）",
+      "points": [
+        "头：winsock2.h + ws2tcpip.h + #pragma comment(lib,\"ws2_32.lib\")",
+        "四条都要：WSAStartup(MAKEWORD(2,2),&wsaData) 开头、WSACleanup() 结尾",
+        "TCP 服务端：socket → bind → listen → accept → recv / send → closesocket",
+        "TCP 客户端：socket → connect → send / recv → closesocket（不 bind，系统自动分临时端口）",
+        "UDP 服务端：socket(AF_INET, SOCK_DGRAM, 0) → bind → recvfrom → sendto",
+        "UDP 客户端：socket → sendto → recvfrom（无连接：不要 listen / accept）",
+        "地址结构：sin_family=AF_INET；sin_port=htons(8000)；sin_addr 服务端 INADDR_ANY，客户端 inet_pton(\"127.0.0.1\",…)"
+      ],
+      "ask": "不说代码，先把四条流程的名字从头背到尾；然后把 TCP 客户端和 UDP 客户端各默写一遍（含头文件）。"
+    },
+    {
+      "id": "o6",
+      "type": "outline",
+      "topic": "t16",
+      "src": {
+        "from": "原题",
+        "file": "打印店-计算机网络基础重点.docx",
+        "page": 1,
+        "quote": "WSAAsyncSelect模型使用基本过程",
+        "checked": true
+      },
+      "head": "WSAAsyncSelect 五步 + 高低位 + 优缺点",
+      "points": [
+        "① 创建窗口、注册自定义消息（如 WM_SOCKET）",
+        "② socket 创建套接字",
+        "③ bind / listen（服务端）或 connect（客户端）",
+        "④ WSAAsyncSelect(s, hWnd, WM_SOCKET, FD_ACCEPT|FD_READ|FD_WRITE|FD_CLOSE) 登记事件（调用后自动非阻塞）",
+        "⑤ 窗口过程中收到 WM_SOCKET：wParam=套接字句柄；WSAGETSELECTEVENT(lParam)=事件；WSAGETSELECTERROR(lParam)=错误码；switch 分派 accept / recv / send / closesocket",
+        "优点：单线程、事件驱动，不用轮询、不用多线程",
+        "缺点：依赖窗口消息机制（限 Windows 窗口程序）；同一个窗口过程串行处理事件；连接多时性能差"
+      ],
+      "ask": "不看材料，把五步说一遍，再用一句话讲清「为什么不用死等 recv」；最后说出它的两条缺点。"
+    }
+  ],
+  "focus": [
+    {
+      "point": "曼彻斯特编码、差分曼彻斯特编码（会考选择题）",
+      "by": "打印店重点",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [
+        {
+          "file": "20231108_第2章练习题.doc",
+          "page": 1
+        },
+        {
+          "file": "20231213_计算机网络复习题及答案(精华版).doc",
+          "page": 1
+        },
+        {
+          "file": "20260904_《计算机网络技术基础》部分习题答案.docx",
+          "page": 1
+        }
+      ],
+      "verdict": "有据"
+    },
+    {
+      "point": "混和调制：带宽 5kHz，2 振幅 4 相位，求波特率",
+      "by": "打印店重点",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [],
+      "verdict": "孤证"
+    },
+    {
+      "point": "CRC 给多项式算余数和要发送的数据",
+      "by": "打印店重点",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [
+        {
+          "file": "20260104_week18  计算机网络基础-新复习课件.pptx",
+          "page": 31
+        },
+        {
+          "file": "20260104_week18  计算机网络基础-新复习课件.pptx",
+          "page": 35
+        }
+      ],
+      "verdict": "有据"
+    },
+    {
+      "point": "子网地址 192.168.5.140 掩码 255.255.255.224 → .128",
+      "by": "打印店重点",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [
+        {
+          "file": "20260104_week18  计算机网络基础-新复习课件.pptx",
+          "page": 61
+        }
+      ],
+      "verdict": "有据"
+    },
+    {
+      "point": "C 类划 6 个子网、每子网≥30 台 → 掩码 .224",
+      "by": "打印店重点",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [
+        {
+          "file": "20260104_week18  计算机网络基础-新复习课件.pptx",
+          "page": 60
+        }
+      ],
+      "verdict": "有据"
+    },
+    {
+      "point": "211.168.10.0 划 5 个子网 /27 的 5 段范围",
+      "by": "打印店重点",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [
+        {
+          "file": "20260104_week18  计算机网络基础-新复习课件.pptx",
+          "page": 61
+        }
+      ],
+      "verdict": "有据"
+    },
+    {
+      "point": "网络层协议 IP、ICMP、ARP；ARP 把 IP 转 MAC",
+      "by": "打印店重点",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [
+        {
+          "file": "20260104_week18  计算机网络基础-新复习课件.pptx",
+          "page": 64
+        }
+      ],
+      "verdict": "有据"
+    },
+    {
+      "point": "距离向量=RIP；Dijkstra=OSPF",
+      "by": "打印店重点",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [
+        {
+          "file": "20260104_week18  计算机网络基础-新复习课件.pptx",
+          "page": 71
+        }
+      ],
+      "verdict": "有据"
+    },
+    {
+      "point": "MAC 地址与 IP 地址的区别",
+      "by": "打印店重点",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [
+        {
+          "file": "20260104_week18  计算机网络基础-新复习课件.pptx",
+          "page": 57
+        }
+      ],
+      "verdict": "有据"
+    },
+    {
+      "point": "eNSP 交换机 VLAN 端口三类型 Access、Trunk、Hybrid",
+      "by": "打印店重点",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [],
+      "verdict": "孤证"
+    },
+    {
+      "point": "路由表与转发表的区别",
+      "by": "打印店重点",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [],
+      "verdict": "孤证"
+    },
+    {
+      "point": "TCP 字节流分段：为什么在运输层分段而不是网络层分片",
+      "by": "打印店重点",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [],
+      "verdict": "孤证"
+    },
+    {
+      "point": "TCP 分段 5000 → 4 段：1460、1460、1460、620",
+      "by": "打印店重点",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [],
+      "verdict": "孤证"
+    },
+    {
+      "point": "UDP 分片 5000 → 4 片：1480、1480、1480、568",
+      "by": "打印店重点",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [
+        {
+          "file": "20231127_第5章_网络层_练习题.doc",
+          "page": 1
+        }
+      ],
+      "verdict": "有据"
+    },
+    {
+      "point": "服务端必须 bind、客户端不必 bind 的原因",
+      "by": "打印店重点",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [],
+      "verdict": "孤证"
+    },
+    {
+      "point": "TCP 网络编程代码填空",
+      "by": "打印店重点",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [],
+      "verdict": "孤证"
+    },
+    {
+      "point": "UDP 网络编程代码填空",
+      "by": "打印店重点",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [],
+      "verdict": "孤证"
+    },
+    {
+      "point": "UDP 最大发送数据长度 65507 字节",
+      "by": "打印店重点",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [],
+      "verdict": "孤证"
+    },
+    {
+      "point": "127.0.0.1 是本地环回测试地址",
+      "by": "打印店重点",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [],
+      "verdict": "孤证"
+    },
+    {
+      "point": "WSAAsyncSelect 原理、优缺点、使用步骤、wParam / lParam",
+      "by": "打印店重点",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [],
+      "verdict": "孤证"
+    },
+    {
+      "point": "三次握手双方 SEQ 与 ACK 的关系；SYN/ACK/PSH/FIN 标志位",
+      "by": "打印店重点",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [
+        {
+          "file": "20260104_week18  计算机网络基础-新复习课件.pptx",
+          "page": 85
+        },
+        {
+          "file": "20260104_week18  计算机网络基础-新复习课件.pptx",
+          "page": 89
+        }
+      ],
+      "verdict": "有据"
+    },
+    {
+      "point": "IPv4 等分子网划分：192.168.10.0 划 4 个子网",
+      "by": "打印店重点",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [
+        {
+          "file": "20260104_week18  计算机网络基础-新复习课件.pptx",
+          "page": 60
+        }
+      ],
+      "verdict": "有据"
+    },
+    {
+      "point": "（漏划）奈氏准则 / 香农定理计算",
+      "by": "核对反查",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [
+        {
+          "file": "20231108_第2章练习题.doc",
+          "page": 1
+        },
+        {
+          "file": "20260104_week18  计算机网络基础-新复习课件.pptx",
+          "page": 21
+        }
+      ],
+      "verdict": "漏划"
+    },
+    {
+      "point": "（漏划）CSMA/CD 的含义与工作原理",
+      "by": "核对反查",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [
+        {
+          "file": "20260104_week18  计算机网络基础-新复习课件.pptx",
+          "page": 46
+        }
+      ],
+      "verdict": "漏划"
+    },
+    {
+      "point": "（漏划）TCP 流量控制（滑动窗口）",
+      "by": "核对反查",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [
+        {
+          "file": "20260104_week18  计算机网络基础-新复习课件.pptx",
+          "page": 86
+        }
+      ],
+      "verdict": "漏划"
+    },
+    {
+      "point": "（漏划）路由聚合 / CIDR 地址块",
+      "by": "核对反查",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [
+        {
+          "file": "20260104_week18  计算机网络基础-新复习课件.pptx",
+          "page": 63
+        },
+        {
+          "file": "20260104_week18  计算机网络基础-新复习课件.pptx",
+          "page": 67
+        }
+      ],
+      "verdict": "漏划"
+    },
+    {
+      "point": "（漏划）协议三要素、OSI 与 TCP/IP 对比（2026-2027 作业第 1–2 章里反复出现）",
+      "by": "核对反查",
+      "src": "打印店-计算机网络基础重点.docx",
+      "seen": [
+        {
+          "file": "20260922_计算机网络基础-作业(第1-2章).doc",
+          "page": 1
+        }
+      ],
+      "verdict": "漏划"
     }
   ]
 }
@@ -2862,6 +4452,16 @@ a.btn{text-decoration:none}
 <li><b>参考答案有三处错</b>（我核过、在速成讲里写了正确版本）：ACL 把 172.16 写成 172.168；学生网那条只 deny 了 ftp，不是禁止全部访问；spanning-tree priority 拼成 priorty。</li>
 </ul>
 <p class="warn">代价：这块是「补的」，不在 2025 秋复习课件里。如果最后确认不考，这 10 分钟是白花的；如果考，它是综合应用里最整块的分。</p>
+
+<h2>12-14 新增：打印店重点里的网络编程</h2>
+<p>你今晚放进来的《打印店-计算机网络基础重点.docx》给了 20 来个点，其中 5 个在 2025 秋 99 页复习课件里一次都没有：Winsock 网络编程（TCP/UDP 代码填空）、WSAAsyncSelect 模型、TCP 分段 / UDP 分片、65507、127.0.0.1；曼彻斯特、混合调制只在练习题里出现。它还提到 eNSP、实验 6 Socket 编程——和 2025 秋那份锐捷设备配置实验题不是一套。来源我不知道，先按你说的「不知道就默认考」加成了 t14–t17。</p>
+<p>新增 5 节速成讲（l10–l14，约 57 分钟）、24 道题（q35–q58）、9 张闪卡、3 条抽背、一张重点核对表。原来每天 60 分钟的排期是排满的，这块要学就得从别处挪时间。三条路你挑：</p>
+<ol>
+<li><b>① 拆进回炉日（我建议）</b>：12/19、12/31、1/3 这三个回炉日各加 30 分钟网络编程——12/19：l10 + q35–q38；12/31：l11 + l13 + q39–q43；1/3：l12 + l14 + q44–q58。代价：这 3 天的错题回炉时间少 1/3。</li>
+<li><b>② 每天多 10 分钟</b>：把 5 节讲拆进 12/15–12/24 的 10 天，每天 60 → 70 分钟。代价：少睡 10 分钟。</li>
+<li><b>③ 只学最像要写的</b>：l10（服务端 12 空）+ l11（四条流程）+ q35–q42，约 40 分钟；WSAAsyncSelect 和曼彻斯特只过闪卡。代价：真出 WSAAsyncSelect 简答、转发表 vs 路由表，只能临场编。</li>
+</ol>
+<p class="warn">我倾向 ①，但三条我不替你选。如果你觉得这份打印店重点可信度不高（它和 2025 秋课件对不上），告诉我，我把它从主计划里拿掉、只留作参考。</p>
 </template>
 <!-- ↑↑↑ 复习包数据到此为止 -->
 
