@@ -1,0 +1,2580 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>底稿</title>
+<!--
+  awesome-review · 底稿模板 v1（原文回查台，界面 11-07）
+  ─────────────────────────────────
+  给 Agent：只改下面 id="source" 那段 JSON（字段说明见 工具/底稿.md）。原页图放在同一文件夹的「原页/」里，用相对路径。
+  每一页都要有一行：状态只用 已读 / 读不全 / 未读 / 重复 / 无关 五个值；读不全、未读、重复、无关都要写 why；读不全、未读写 fix。
+  读不全的页、有公式手写图表的页，一定要存原页图（img）。
+  有「读不全」「未读」的页，就不能对学生说「材料读完了」——页面顶上会照实写出来。
+  页面左下角如果出现「数据提示」，点开看：那是这份数据里缺了、对不上的地方。
+  复习包里的出处可以直接链过来：底稿.html#file=文件名&p=第几页。
+  配色集中在第一个 :root（示范配色：可换），浅色、深色两套一起换。不联网、不引外部字体和脚本。
+-->
+<style>
+/* ───────── 示范配色：可换（浅色一套、深色一套，一起换） ───────── */
+:root{
+  --bg:#F5F6F8; --surface:#FFFFFF; --surface-2:#F0F2F5; --surface-3:#E6E9EE; --table:#E9ECF1;
+  --line:#E3E6EB; --line-2:#CED3DB;
+  --ink:#0E1116; --ink-2:#464D5A; --ink-3:#646B7A;
+  --accent:#4A52E8; --accent-ink:#FFFFFF; --accent-text:#3F47D6; --accent-soft:#ECEDFD;
+  --ok:#16A05A; --ok-text:#0B7A40; --ok-soft:#E6F5EC;
+  --part:#E4A11B; --part-text:#8F5B00; --part-soft:#FCF2DC;
+  --none:#E5484D; --none-text:#BE2730; --none-soft:#FCEAEB;
+  --skip:#9AA1AD; --skip-text:#5B6271; --skip-soft:#EEF0F3;
+  --mark:#FFE58A; --mark-ink:#0E1116; --page-dim:none;
+  --scrim:rgba(9,11,16,.5);
+  --shadow-1:0 1px 2px rgba(15,18,28,.05);
+  --shadow-2:0 1px 2px rgba(15,18,28,.04),0 12px 28px -16px rgba(15,18,28,.22);
+  --shadow-3:0 22px 56px -14px rgba(15,18,28,.38);
+  --page-shadow:0 1px 3px rgba(15,18,28,.12),0 10px 30px -10px rgba(15,18,28,.25);
+  --toast-bg:#171A21; --toast-ink:#F2F4F8;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0B0D11; --surface:#13161C; --surface-2:#1A1E26; --surface-3:#242935; --table:#0F1217;
+  --line:#242934; --line-2:#343B4A;
+  --ink:#ECEEF3; --ink-2:#B0B6C3; --ink-3:#8A92A2;
+  --accent:#8189FF; --accent-ink:#0B0D11; --accent-text:#A3A9FF; --accent-soft:#1C2046;
+  --ok:#38CF85; --ok-text:#55DB97; --ok-soft:#102A1E;
+  --part:#F2B23E; --part-text:#F5C462; --part-soft:#2B2212;
+  --none:#FF6369; --none-text:#FF8287; --none-soft:#2E1518;
+  --skip:#5D6575; --skip-text:#A0A7B4; --skip-soft:#1C2028;
+  --mark:#6B5A12; --mark-ink:#FFF6CF; --page-dim:brightness(.88);
+  --scrim:rgba(0,0,0,.66);
+  --shadow-1:0 1px 0 rgba(255,255,255,.02);
+  --shadow-2:0 0 0 1px rgba(255,255,255,.015),0 14px 32px -18px rgba(0,0,0,.7);
+  --shadow-3:0 26px 64px -12px rgba(0,0,0,.75);
+  --page-shadow:0 0 0 1px rgba(255,255,255,.06),0 14px 34px -12px rgba(0,0,0,.8);
+  --toast-bg:#EEF0F5; --toast-ink:#0E1116;
+}}
+/* ───────── 版式和动效（一般不用改） ───────── */
+:root{
+  --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;
+  --mono:"SF Mono",ui-monospace,"JetBrains Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --r-s:10px; --r:14px; --r-l:18px; --r-xl:24px;
+  --t-1:120ms; --t-2:200ms; --t-3:280ms;
+  --ease:cubic-bezier(.2,.8,.2,1); --ease-in:cubic-bezier(.4,0,1,1); --spring:cubic-bezier(.34,1.36,.5,1);
+  --side:300px; --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--font);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;margin:0;cursor:pointer;text-align:inherit}
+:focus{outline:2px solid var(--accent);outline-offset:2px}
+:focus:not(:focus-visible){outline:none}
+h1,h2,h3,p{margin:0}
+.mono{font-variant-numeric:tabular-nums}
+.i{width:18px;height:18px;flex:0 0 auto;display:inline-block;vertical-align:middle}
+kbd{display:none;font:600 11px/1 var(--mono);padding:3px 5px;border-radius:5px;border:1px solid currentColor;opacity:.55;margin-left:8px}
+.fine kbd{display:inline-block}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes fadeout{to{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes vin{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes vback{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes flash{0%{box-shadow:0 0 0 0 var(--accent)}100%{box-shadow:0 0 0 6px rgba(0,0,0,0)}}
+.fx-in{animation:rise var(--t-2) var(--ease) both}
+
+/* 状态：一套记号走到底 */
+.gl{width:16px;height:16px;flex:0 0 16px;display:inline-block;vertical-align:-3px}
+.gl .f{fill:currentColor} .gl .s{fill:none;stroke:currentColor;stroke-width:1.6}
+.gl .w{fill:none;stroke:var(--surface);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.gl .x{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.st-ok{color:var(--ok)} .st-part{color:var(--part)} .st-none{color:var(--none)} .st-skip{color:var(--skip)}
+.pill{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:7px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill .gl{width:13px;height:13px;margin-right:5px}
+.pill.ok{background:var(--ok-soft);color:var(--ok-text)} .pill.part{background:var(--part-soft);color:var(--part-text)}
+.pill.none{background:var(--none-soft);color:var(--none-text)} .pill.skip{background:var(--skip-soft);color:var(--skip-text)}
+.pill.plain{background:var(--surface-2);color:var(--ink-2);font-weight:500}
+.pill.ok .gl{color:var(--ok)} .pill.part .gl{color:var(--part)} .pill.none .gl{color:var(--none)} .pill.skip .gl{color:var(--skip)}
+
+/* ───────── 骨架：左边台账、右边主区 ───────── */
+.shell{display:flex;min-height:100vh}
+.side{position:-webkit-sticky;position:sticky;top:0;flex:0 0 var(--side);width:var(--side);height:100vh;overflow-y:auto;padding:18px 16px 24px;border-right:1px solid var(--line);background:var(--surface)}
+.main{flex:1;min-width:0}
+.brand{display:flex;align-items:flex-start;padding:2px 4px 14px}
+.logo{flex:0 0 32px;height:32px;border-radius:10px;background:linear-gradient(155deg,#252C66,#141733);color:#fff;display:flex;align-items:center;justify-content:center;margin-right:10px}
+.logo .i{width:17px;height:17px}
+.brand b{display:block;font-size:12px;color:var(--ink-3);font-weight:600;letter-spacing:.06em}
+.brand span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;font-weight:600;line-height:1.4}
+.find{display:flex;align-items:center;width:100%;height:40px;padding:0 10px 0 12px;border-radius:var(--r-s);background:var(--surface-2);border:1px solid var(--line);color:var(--ink-3);font-size:14px;transition:border-color var(--t-1)}
+.find:hover{border-color:var(--line-2)}
+.find .i{width:16px;height:16px;margin-right:8px}
+.find span{flex:1;text-align:left}
+.find kbd{margin-left:4px}
+.blk{margin-top:20px}
+.blk-h{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px;margin-bottom:8px;font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:.06em}
+.blk-h .mono{letter-spacing:0;font-weight:500}
+.cov{padding:12px 14px;border-radius:var(--r);background:var(--surface-2);border:1px solid var(--line)}
+.cov-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--surface-3)}
+.cov-bar i{display:block;height:8px}
+.cov-bar .ok{background:var(--ok)} .cov-bar .part{background:var(--part)} .cov-bar .none{background:var(--none)} .cov-bar .skip{background:var(--skip);opacity:.55}
+.cov-l{display:flex;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--ink-2)}
+.cov-l span{display:inline-flex;align-items:center;margin:0 12px 4px 0}
+.cov-l .gl{margin-right:5px}
+.cov-l b{font:600 13px var(--mono);margin-left:4px;color:var(--ink)}
+.gap{display:flex;align-items:flex-start;width:100%;padding:9px 8px;border-radius:var(--r-s);text-align:left;transition:background var(--t-1)}
+.gap:hover,.gap.on{background:var(--surface-2)}
+.gap .gl{margin:3px 10px 0 0}
+.gap .tx{flex:1;min-width:0}
+.gap .tx b{display:block;font-size:13.5px;font-weight:600;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gap .tx span{display:block;font-size:12.5px;color:var(--ink-3);line-height:1.45;margin-top:1px}
+.mat-n{padding:8px 4px 10px;border-top:1px solid var(--line)}
+.mat-n:first-child{border-top:0}
+.mat-n .nm{display:flex;align-items:baseline;justify-content:space-between;font-size:13.5px;font-weight:600}
+.mat-n .nm button{text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mat-n .nm .mono{font-size:12px;color:var(--ink-3);font-weight:500;margin-left:8px}
+.cells{display:flex;flex-wrap:wrap;margin-top:8px}
+.cell{width:18px;height:18px;margin:0 4px 4px 0;border-radius:5px;border:1.5px solid transparent;transition:transform var(--t-1) var(--ease)}
+.cell:hover{transform:scale(1.15)}
+.cell.ok{background:var(--ok)} .cell.part{background:var(--part)}
+.cell.none{background:transparent;border-color:var(--none)}
+.cell.skip{background:var(--surface-3)}
+.cell.on{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--ink)}
+.side-foot{margin-top:20px;padding:0 4px;font-size:12.5px;color:var(--ink-3);line-height:1.6}
+.side-foot .i{width:14px;height:14px;margin:-2px 4px 0 0}
+.warnlink{display:flex;align-items:center;margin-top:10px;font-size:13px;color:var(--part-text);min-height:32px}
+.warnlink .i{width:15px;height:15px;margin-right:6px}
+
+/* 主区通用 */
+.view{padding:28px 36px 48px;max-width:1180px}
+.view.fx-in{animation:vin var(--t-3) var(--ease)}
+.view.fx-back{animation:vback var(--t-3) var(--ease)}
+.view.fx-fade{animation:fade var(--t-2) var(--ease)}
+.ov-h h1{font-size:28px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.ov-h p{font-size:14px;color:var(--ink-2);margin-top:8px;max-width:760px}
+.verdict{display:flex;align-items:center;margin-top:18px;padding:14px 16px;border-radius:var(--r);border:1px solid transparent}
+.verdict > .i{width:22px;height:22px;margin-right:12px;flex:0 0 22px}
+.verdict .tx{flex:1;min-width:0}
+.verdict b{display:block;font-size:16px;line-height:1.4}
+.verdict span{display:block;font-size:13.5px;margin-top:2px;opacity:.9}
+.verdict.warn{background:var(--part-soft);color:var(--part-text);border-color:rgba(228,161,27,.25)}
+.verdict.good{background:var(--ok-soft);color:var(--ok-text)}
+.verdict .btn{margin-left:12px;flex:0 0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 14px;border-radius:var(--r-s);font-weight:600;font-size:14px;background:var(--surface);border:1px solid var(--line-2);color:var(--ink);white-space:nowrap;transition:transform var(--t-1) var(--ease),background var(--t-1)}
+.btn:active{transform:scale(.97)}
+.btn .i{width:16px;height:16px}
+.btn .i:first-child{margin-right:6px}
+.btn .i:last-child:not(:first-child){margin-left:6px}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--ink-2)}
+.btn.icon{width:38px;padding:0}
+.btn.icon .i{margin:0}
+.btn[disabled]{opacity:.38;cursor:default;transform:none}
+.msec{margin-top:30px}
+.msec-h{display:flex;align-items:flex-end;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.msec-h h2{font-size:18px;font-weight:700;line-height:1.35;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.msec-h .mono{font-size:13px;color:var(--ink-3);white-space:nowrap;margin-left:12px}
+.msec-meta{display:flex;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--ink-2)}
+.msec-meta span{margin:0 18px 4px 0}
+.msec-meta em{font-style:normal;color:var(--ink-3);margin-right:6px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-gap:16px;gap:16px;margin-top:14px}
+.th{display:block;width:100%;text-align:left;border-radius:var(--r);padding:8px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-1);transition:transform var(--t-1) var(--ease),border-color var(--t-2),box-shadow var(--t-2)}
+.th:hover{border-color:var(--line-2);box-shadow:var(--shadow-2)}
+.th:active{transform:scale(.98)}
+.th-img{position:relative;padding-top:138%;border-radius:8px;overflow:hidden;background:var(--table)}
+.th-img img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+.th-img .ph{position:absolute;left:0;top:0;right:0;bottom:0;padding:12px;font-size:11.5px;line-height:1.55;color:var(--ink-3);overflow:hidden;background:var(--surface-2)}
+.th-img .ph.blank{display:flex;align-items:center;justify-content:center;text-align:center}
+.th.part .th-img{box-shadow:inset 0 0 0 2px var(--part)}
+.th.none .th-img{box-shadow:inset 0 0 0 2px var(--none)}
+.th.skip .th-img img,.th.skip .th-img .ph{opacity:.45}
+.th-flag{position:absolute;left:8px;top:8px;z-index:1}
+.th-cap{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding:0 2px;font-size:13px}
+.th-cap .mono{font-weight:600}
+.th-cap small{font-size:12px;color:var(--ink-3)}
+.th-why{padding:2px 2px 0;font-size:12px;line-height:1.45;color:var(--ink-3);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.th.flash{animation:flash .8s var(--ease)}
+
+/* 单页 */
+.pbar{position:-webkit-sticky;position:sticky;top:0;z-index:5;display:flex;align-items:center;padding:12px 36px;background:var(--bg);border-bottom:1px solid var(--line)}
+.back{display:inline-flex;align-items:center;height:36px;padding:0 12px 0 6px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink-2);margin-right:14px}
+.back .i{width:18px;height:18px;margin-right:2px}
+.crumb{flex:1;min-width:0;display:flex;align-items:baseline;font-size:15px}
+.crumb b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.crumb .mono{margin-left:10px;font-size:15px;font-weight:600;white-space:nowrap}
+.crumb small{margin-left:8px;font-size:13px;color:var(--ink-3);white-space:nowrap}
+.pnav{display:flex;align-items:center}
+.pnav .mono{font-size:13px;color:var(--ink-3);margin:0 8px;min-width:44px;text-align:center}
+.pnav .btn{margin-left:6px}
+.view.page{padding:0;max-width:none}
+.pv{padding:18px 36px 48px;max-width:1400px}
+.pstat{display:flex;align-items:flex-start;padding:12px 14px;border-radius:var(--r);margin-bottom:16px;border:1px solid transparent}
+.pstat > .gl{width:18px;height:18px;margin:2px 10px 0 0}
+.pstat .tx{flex:1;min-width:0;font-size:14px;line-height:1.6}
+.pstat .tx b{font-size:15px}
+.pstat .tx .fix{display:block;margin-top:2px;color:var(--ink-2)}
+.pstat.part{background:var(--part-soft)} .pstat.none{background:var(--none-soft)} .pstat.skip{background:var(--skip-soft)} .pstat.ok{background:var(--ok-soft)}
+.pstat .btn{margin-left:12px}
+.split{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-gap:20px;gap:20px;align-items:start}
+.pane{border-radius:var(--r-l);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-1);overflow:hidden}
+.pane-h{display:flex;align-items:center;height:46px;padding:0 10px 0 16px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink-2)}
+.pane-h .r{margin-left:auto;display:flex;align-items:center}
+.pane-h .pill{margin-left:8px}
+.pane.orig{position:-webkit-sticky;position:sticky;top:76px}
+.table{display:flex;align-items:center;justify-content:center;padding:18px;background:var(--table);min-height:320px;cursor:zoom-in}
+.table img,.th-img img{filter:var(--page-dim)}
+.table img{display:block;max-width:100%;max-height:calc(100vh - 210px);width:auto;height:auto;background:#fff;box-shadow:var(--page-shadow);border-radius:2px}
+.noimg{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:320px;padding:24px;text-align:center;color:var(--ink-3);font-size:14px;background:var(--table)}
+.noimg .i{width:28px;height:28px;margin-bottom:10px}
+.lines{counter-reset:ln;padding:12px 0;font-size:15px;line-height:1.75}
+.lines .ln{display:flex;padding:0 16px 0 0}
+.lines .ln::before{counter-increment:ln;content:counter(ln);flex:0 0 3em;padding-right:14px;text-align:right;font:12px/1.75rem var(--mono);line-height:inherit;color:var(--ink-3);opacity:.6}
+.lines .ln span{flex:1;min-width:0;white-space:pre-wrap;word-break:break-word}
+.pane.idx .lines{color:var(--ink-2)}
+.pane.idx .lines{background:repeating-linear-gradient(135deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 10px,var(--surface-2) 10px,var(--surface-2) 11px)}
+.idx-note{display:flex;align-items:flex-start;padding:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--part-text);background:var(--part-soft)}
+.idx-note .i{width:16px;height:16px;margin:2px 8px 0 0}
+.notext{padding:24px 16px;color:var(--ink-3);font-size:14px}
+mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 1px}
+mark.cur{box-shadow:0 0 0 2px var(--accent)}
+.hl-bar{display:flex;align-items:center;margin-left:8px;height:26px;padding:0 4px 0 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-text);font-size:12px;font-weight:600}
+.hl-bar button{width:22px;height:22px;display:flex;align-items:center;justify-content:center;border-radius:50%;margin-left:4px}
+.hl-bar .i{width:13px;height:13px}
+.pdock{display:none}
+
+/* 搜索面板（⌘K） */
+.scrim{position:fixed;top:0;left:0;right:0;bottom:0;z-index:50;background:var(--scrim);animation:fade var(--t-2) var(--ease)}
+.pal{position:fixed;z-index:51;left:50%;top:12vh;width:640px;margin-left:-320px;max-height:70vh;display:flex;flex-direction:column;border-radius:var(--r-l);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-3);overflow:hidden;animation:palin var(--t-2) var(--ease)}
+@keyframes palin{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1;transform:none}}
+.pal-in{display:flex;align-items:center;height:56px;padding:0 14px 0 18px;border-bottom:1px solid var(--line)}
+.pal-in .i{width:20px;height:20px;color:var(--ink-3);margin-right:12px}
+.pal-in input{flex:1;min-width:0;height:54px;border:0;background:transparent;outline:none;font-size:17px;color:var(--ink)}
+.pal-in input::placeholder{color:var(--ink-3)}
+.pal-res{overflow-y:auto;padding:6px 8px 8px}
+.pal-sec{padding:10px 10px 6px;font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:.06em}
+.hit{display:flex;align-items:flex-start;width:100%;padding:10px 12px;border-radius:var(--r-s);text-align:left}
+.hit.on{background:var(--accent-soft)}
+.hit .gl{margin:3px 12px 0 0}
+.hit .tx{flex:1;min-width:0}
+.hit .tx b{display:block;font-size:14px;font-weight:600}
+.hit .tx b .pill{display:inline-flex;vertical-align:1px}
+.hit .tx span{display:block;font-size:13px;color:var(--ink-2);margin-top:2px;line-height:1.55;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hit .n{font:12px var(--mono);color:var(--ink-3);margin-left:10px;white-space:nowrap;margin-top:3px}
+.hit .go{opacity:0;color:var(--accent-text);margin-left:8px}
+.hit.on .go{opacity:1}
+.pal-empty{padding:28px 18px;text-align:center;color:var(--ink-3);font-size:14px;line-height:1.7}
+.pal-foot{display:flex;align-items:center;height:38px;padding:0 16px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3)}
+.pal-foot span{margin-right:16px}
+.pal-foot kbd{display:inline-block;margin:0 4px 0 0}
+
+/* 放大看原页 */
+.zoom{position:fixed;top:0;left:0;right:0;bottom:0;z-index:60;background:rgba(8,9,12,.94);animation:fade var(--t-2) var(--ease);display:flex;flex-direction:column;color:#EEF0F5}
+.z-bar{display:flex;align-items:center;height:56px;padding:0 12px 0 18px;flex:0 0 56px;font-size:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.z-bar .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.z-bar button{height:36px;min-width:36px;padding:0 10px;border-radius:9px;margin-left:6px;color:#EEF0F5;background:rgba(255,255,255,.08);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.z-bar button:hover{background:rgba(255,255,255,.14)}
+.z-bar .mono{min-width:52px;text-align:center;font-size:13px;opacity:.8}
+.z-stage{position:relative;flex:1;overflow:hidden;cursor:grab;touch-action:none}
+.z-stage.drag{cursor:grabbing}
+.z-stage img{position:absolute;left:0;top:0;-webkit-transform-origin:0 0;transform-origin:0 0;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.6);-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.z-tip{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);font-size:12px;opacity:.8;pointer-events:none}
+
+/* 弹层（快捷键、数据提示） */
+.sheet{position:fixed;z-index:51;left:50%;top:50%;width:520px;margin-left:-260px;max-height:80vh;overflow:auto;transform:translateY(-50%);padding:22px 24px;border-radius:var(--r-xl);background:var(--surface);box-shadow:var(--shadow-3);animation:dlg var(--t-3) var(--ease)}
+@keyframes dlg{from{opacity:0;transform:translateY(-47%) scale(.98)}to{opacity:1;transform:translateY(-50%)}}
+.sheet h2{font-size:19px;font-weight:700}
+.sheet p{font-size:14px;color:var(--ink-2);margin-top:6px}
+.keys div{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.keys div:first-child{border-top:0}
+.keys kbd{display:inline-block;margin-left:4px;opacity:.75}
+.wl{margin-top:12px;border-radius:var(--r-s);border:1px solid var(--line)}
+.wl div{display:flex;align-items:flex-start;padding:10px 12px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.55}
+.wl div:first-child{border-top:0}
+.wl .i{width:15px;height:15px;margin:3px 8px 0 0;color:var(--part-text)}
+.acts2{display:flex;justify-content:flex-end;margin-top:18px}
+.acts2 .btn{margin-left:8px}
+#toasts{position:fixed;left:0;right:0;bottom:24px;bottom:calc(24px + var(--safe-b));z-index:70;display:flex;flex-direction:column;align-items:center;pointer-events:none;padding:0 16px}
+.toast{pointer-events:auto;display:flex;align-items:center;max-width:100%;min-height:42px;padding:8px 16px;margin-top:8px;border-radius:12px;background:var(--toast-bg);color:var(--toast-ink);box-shadow:var(--shadow-3);font-size:14px;animation:rise var(--t-3) var(--spring)}
+.toast .i{width:17px;height:17px;margin-right:8px}
+.toast.out{animation:fadeout var(--t-2) var(--ease-in) forwards}
+.mobile-only{display:none}
+.err{max-width:680px;margin:0 auto;padding:48px 24px}
+.err .ic{width:48px;height:48px;border-radius:14px;background:var(--none-soft);color:var(--none-text);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.err .ic .i{width:24px;height:24px}
+.err h1{font-size:24px;font-weight:700}
+.err p{margin-top:10px;color:var(--ink-2);line-height:1.7}
+.err pre{margin:16px 0 0;padding:14px;border-radius:var(--r-s);background:var(--surface-2);border:1px solid var(--line);font:13px/1.7 var(--mono);white-space:pre-wrap;word-break:break-all}
+.err pre .hl{background:var(--none-soft);color:var(--none-text);font-weight:700}
+
+/* ───────── 窄屏（手机、窄窗口） ───────── */
+@media (max-width:999px){
+  .shell{display:block}
+  .side{display:none}
+  .mobile-only{display:block}
+  .view{padding:16px 16px 40px}
+  .ov-h h1{font-size:23px}
+  .thumbs{grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:12px;gap:12px}
+  .verdict{flex-wrap:wrap}
+  .verdict{align-items:flex-start}
+  .verdict .tx{flex:1 1 calc(100% - 34px)}
+  .verdict .btn{margin:10px 0 0 34px}
+  .mtop{display:flex;align-items:center;margin-bottom:14px}
+  .mtop .brand{flex:1;padding:0}
+  .pbar{padding:10px 16px}
+  .crumb{flex-direction:column;align-items:flex-start;font-size:14px}
+  .crumb .mono{margin-left:0;font-size:13px}
+  .crumb small{display:none}
+  .pbar .pnav{display:none}
+  .pv{padding:14px 16px 24px}
+  .split{display:block}
+  .pane{margin-bottom:14px}
+  .pane.orig{position:static}
+  .table{min-height:200px;padding:12px}
+  .table img{max-height:none}
+  .pdock{display:flex;align-items:center;position:-webkit-sticky;position:sticky;bottom:0;padding:12px 16px;padding-bottom:calc(12px + var(--safe-b));background:var(--bg);border-top:1px solid var(--line)}
+  .pdock .btn{flex:1;min-height:46px}
+  .pdock .mono{margin:0 12px;font-size:13px;color:var(--ink-3)}
+  .pal{left:8px;right:8px;width:auto;margin-left:0;top:calc(env(safe-area-inset-top,0px) + 12px);max-height:80vh}
+  .sheet{left:0;right:0;top:auto;bottom:0;width:auto;margin:0;transform:none;border-radius:var(--r-xl) var(--r-xl) 0 0;padding-bottom:calc(22px + var(--safe-b));animation:sheetin var(--t-3) var(--ease)}
+  @keyframes sheetin{from{transform:translateY(100%)}to{transform:none}}
+  .pstat{flex-wrap:wrap}
+  .pstat .tx{flex:1 1 calc(100% - 28px)}
+  .pstat .btn{margin:10px 0 0 28px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}
+  .view.fx-in,.view.fx-back{animation:fade 200ms var(--ease)!important}
+}
+@media print{ .side,.pbar,.pdock,#toasts{display:none!important} .shell{display:block} }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toasts" aria-live="polite"></div>
+
+<!-- ↓↓↓ 底稿数据：Agent 只需要改这一段（字段说明见 工具/底稿.md）。示例和学科无关，整段换掉。 -->
+<script type="application/json" id="source">
+{
+  "v": 1,
+  "kind": "source",
+  "title": "底稿：计算机网络基础材料（2026-2027 秋）",
+  "made": "2026-12-14 00:50",
+  "how": "有文字层的用 python-pptx / python-docx 取字；图片用 read_image 看原图；只看了部分页的标「未读」并写清原因",
+  "materials": [
+    {
+      "id": "m1",
+      "name": "20260104_week18  计算机网络基础-新复习课件.pptx",
+      "what": "2025-2026-1 秋 week18 复习课，99 页；第 1–6 章 + 网络安全",
+      "pages": 99,
+      "how": "python-pptx 取文字层，一页一行全读"
+    },
+    {
+      "id": "m2",
+      "name": "20260922_计算机网络基础-作业(第1-2章).doc",
+      "what": "2026-2027 秋第 1–2 章作业（刘咏梅，LL3005）",
+      "pages": 1,
+      "how": "直接取字"
+    },
+    {
+      "id": "m3",
+      "name": "20260916_练习题.docx",
+      "what": "文件名写「练习题」，实际是 63 张教材目录截图（第 1–6 章，页码 13–310）",
+      "pages": 63,
+      "how": "看原图，只核了前 2 张"
+    },
+    {
+      "id": "m4",
+      "name": "20251105_练习：实验题2.docx",
+      "what": "2025-2026-1 秋实验题：S2126G、S3550、RA、RB 八小问与参考答案",
+      "pages": 1,
+      "how": "直接取字"
+    },
+    {
+      "id": "m5",
+      "name": "20231108_第一章练习题.doc",
+      "what": "2023-2024-1 秋第 1 章练习题",
+      "pages": 1,
+      "how": "直接取字"
+    },
+    {
+      "id": "m6",
+      "name": "20231116_第二章练习题.doc",
+      "what": "2023-2024-1 秋第 2 章练习题",
+      "pages": 1,
+      "how": "直接取字"
+    },
+    {
+      "id": "m7",
+      "name": "复习题及答案(精华版).doc",
+      "what": "往届复习题与答案合集，约 170 KB 文字",
+      "pages": 1,
+      "how": "只读目录，未逐题核"
+    },
+    {
+      "id": "m8",
+      "name": "20241021_练习：实验题1.docx",
+      "what": "2024-2025-1 秋实验题 1",
+      "pages": 1,
+      "how": "未读"
+    },
+    {
+      "id": "m9",
+      "name": "20211219_week17 复习课件.pptx",
+      "what": "2021-2022-1 秋复习课件（只看了题型页）",
+      "pages": 1,
+      "how": "未读"
+    },
+    {
+      "id": "m10",
+      "name": "20221226_week18 复习课件(1).pptx",
+      "what": "2022-2023-1 秋复习课件（只看了题型页）",
+      "pages": 1,
+      "how": "未读"
+    },
+    {
+      "id": "m11",
+      "name": "20231225_计算机网络复习.docx",
+      "what": "2023-2024-1 秋复习（只看了题型页）",
+      "pages": 1,
+      "how": "未读"
+    },
+    {
+      "id": "m12",
+      "name": "20260617_复习课件.pptx",
+      "what": "2025-2026-2 春复习课件（只看了题型页）",
+      "pages": 1,
+      "how": "未读"
+    }
+  ],
+  "pages": [
+    {
+      "m": "m3",
+      "p": 1,
+      "printed": "",
+      "status": "已读",
+      "method": "看原图",
+      "text": "教材目录：第 1 章 计算机网络体系结构 13 起；1.1 概述 13、1.2 体系结构与参考模型 26、1.3 小结 41；第 2 章 物理层 43 起；第 3 章 数据链路层 65 起（3.7 广域网 127、3.8 设备 131、3.9 小结 138）",
+      "topics": [
+        "t1"
+      ]
+    },
+    {
+      "m": "m3",
+      "p": 2,
+      "printed": "",
+      "status": "已读",
+      "method": "看原图",
+      "text": "教材目录：第 4 章 网络层 140 起（4.2 IPv4 151、4.3 IPv6 191、4.4 路由算法与协议 196、4.6 移动 IP 218）；第 5 章 传输层 231 起；第 6 章 应用层 274 起；参考文献 310",
+      "topics": [
+        "t6",
+        "t7"
+      ]
+    },
+    {
+      "m": "m3",
+      "p": 3,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 4,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 5,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 6,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 7,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 8,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 9,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 10,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 11,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 12,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 13,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 14,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 15,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 16,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 17,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 18,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 19,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 20,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 21,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 22,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 23,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 24,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 25,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 26,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 27,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 28,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 29,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 30,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 31,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 32,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 33,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 34,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 35,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 36,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 37,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 38,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 39,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 40,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 41,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 42,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 43,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 44,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 45,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 46,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 47,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 48,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 49,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 50,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 51,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 52,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 53,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 54,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 55,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 56,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 57,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 58,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 59,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 60,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 61,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 62,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m3",
+      "p": 63,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只核了前 2 张，其余 61 张没逐张看",
+      "fix": "需要时再看：它只是教材目录截图，可对到教材页码"
+    },
+    {
+      "m": "m1",
+      "p": 1,
+      "printed": "1",
+      "status": "已读",
+      "method": "文字层",
+      "text": "1: 复习课",
+      "topics": []
+    },
+    {
+      "m": "m1",
+      "p": 2,
+      "printed": "2",
+      "status": "已读",
+      "method": "文字层",
+      "text": "2: 考试题型及分值 选择题 10 题， 20 分； 填空题 10 空， 20 分； 简答题 4 题 ，共 20 分； 综合应用题 5 题，共 40 分；",
+      "topics": []
+    },
+    {
+      "m": "m1",
+      "p": 3,
+      "printed": "3",
+      "status": "已读",
+      "method": "文字层",
+      "text": "3: 主要内容 1 ： 计算机网络 概述 + 网络互连 2 ：物理层 3 ：数据链路层 4 ：网络层 5 ：传输 层 6 ：应用层 7 ： 网络安全",
+      "topics": [
+        "t3",
+        "t4"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 4,
+      "printed": "4",
+      "status": "已读",
+      "method": "文字层",
+      "text": "4: TCP/IP 协议体系 应用层： 相当于 OSI 参考模型的应用层，具体的协议有超文本传输协议（ HTTP ）、文件传输协议（ FTP ） DNS 等 。 运输层 ： 信息分组是 segment报文 段 TCP 协议：为应用程序提供面向连接的传输服务，具有流量控制和拥塞控制的功能。 UDP 协议：提供无连接的传输服务，但是效率较高。 网络层 ：相当于 OSI 参考模型的网络层，要为数据找到一条正确的路到达目的地，主要的协议是 IP 。 信息分组 是数据报 . 网络接口层： 相当于 OSI 参考模型的 数据链路层和物理层 。 信息 分组是 帧和比特 第1章  计算机网络概述",
+      "topics": [
+        "t8",
+        "t11"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 5,
+      "printed": "5",
+      "status": "已读",
+      "method": "文字层",
+      "text": "5: 练习 1 ： OSI 七层模型在数据封装时正确的协议数据单元排序是： (   ) 。 A.packet 、 frame 、 bit 、 segment B.segment、packet、frame、bit C.frame、bit、segment、packet D.bit 、 frame 、 packet 、 segment 第1章  计算机网络概述 B OSI 和 TCP/IP 区别 : OSI 有 7 层， TCP/IP 有 4 层； OSI 是理论模型， TCP/IP 是实际应用模型 或 OSI 是标准框架（理论上的通用模型）， TCP/IP 解决实际网络互联（从应用实践中诞生）； TCP/IP 将 OSI 的会话层、表示层合并到应用层。",
+      "topics": [
+        "t10",
+        "t1"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 6,
+      "printed": "6",
+      "status": "已读",
+      "method": "文字层",
+      "text": "6: 练习 2 ： 互联网 采用的核心技术是 ( ) 。 A. 远程通信技术 B. 局域网技术 C.TCP/IP D . 光纤 技术 第1章  计算机网络概述 C",
+      "topics": [
+        "t3",
+        "t1"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 7,
+      "printed": "7",
+      "status": "已读",
+      "method": "文字层",
+      "text": "7: 3 计算机网络的性能指标 计算机网络的主要性能指标，包括 速率 、 带宽 、 吞吐量 、 时延 、 时延带宽积 和 利用率 。 第1章  计算机网络概述 重点： 计算机网络 的 3 个性能指标：速率、带宽和吞吐量的含义。",
+      "topics": [
+        "t2"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 8,
+      "printed": "8",
+      "status": "已读",
+      "method": "文字层",
+      "text": "8: 3 计算机网络的性能指标 速率 (Speed) 。指连接到网络上的结点在数字信道上传送数据的速率，也称数据传输速率、数据传输率、数据率或比特率，单位为 b/s( 比特 / 秒 ) 或 bit/s( 有时也写为 bps) 。当数据率较高时，可用 kb/s(k=103) 、 Mb/s(M=10?) 或 Gb/s(G=10?) 表示。 带宽 (Bandwidth) 。带宽原本表示通信线路允许通过的信号频率范围，单位是赫兹 (Hz) 。但在计算机网络中，带宽表示网络的通信线路所能传送数据的能力，是数字信道所能传送的 “ 最高数据传输速率 ” 的同义语，单位是比特 / 秒 (b/s) 。 吞吐量 (Throughput) 。指单位时间内通过某个网络 ( 或信道、接口 ) 的实际数据量。吞吐量常用在对实际网络的测量中，受网络带宽的限制。 第1章  计算机网络概述",
+      "topics": [
+        "t2"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 9,
+      "printed": "9",
+      "status": "已读",
+      "method": "文字层",
+      "text": "9: 第1章  计算机网络概述 波特率：每秒信号变化的次数。比特率 = 波特率 × 每符号承载比特数。",
+      "topics": []
+    },
+    {
+      "m": "m1",
+      "p": 10,
+      "printed": "10",
+      "status": "已读",
+      "method": "文字层",
+      "text": "10: 2. 传输介质 导引型传输介质 -- 双绞线 、同轴电缆、 电力线 、 光缆 非导引型传输介质 -- 短波、地面微波、卫星微波、散射传输、 光波 传输 第1章  计算机网络概述 练习 1 ：100 BASE-T的100表示理论最大的传输速率，单位(Mbit/s).Base是Baseband的缩写，表示信号类型为 基带信号 ，没有进行调制和频分复用。T表示twistedpaircable，表明传输的介质是双绞线。支持共享式和交换式两种组网方式。",
+      "topics": [
+        "t3",
+        "t2"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 11,
+      "printed": "11",
+      "status": "已读",
+      "method": "文字层",
+      "text": "11: 练习 2：在 10Base-T总线网中，计算机与集线器之间双绞线的最大长度是 100 米。100Base-TX使用的传输介质与10Base-T一样都是双绞线。但是由于传输信号的频率较高，需要使用较高的质量的双绞线，通常为UTP-5类或匹配电阻为150Ω的STP（屏蔽双绞线），使用UTP-5时最大传输距离为100M 。 第1章  计算机网络概述 练习 3 ： 下列 传输介质中， 高带宽、低损耗 不受电磁干扰 (EMI) 的是（ ） 。 A ． UTP                           B. 光纤 C. 同轴电缆 D. STP B",
+      "topics": [
+        "t3",
+        "t2"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 12,
+      "printed": "12",
+      "status": "已读",
+      "method": "文字层",
+      "text": "12: 练习 4 ：若 一种双绞线的衰减是0. 5 dB/km（在1khz时），若容许 有 3 0 db的衰减 ，问用 这种 双绞线链路 的工作距离有多长？如果要双绞线的工作距离增大 到 20 0 km，应当使衰减降低到多少？ 答案：设使用这种双绞线的链路的工作距离为H， 则 0. 5 dB/km * H= 3 0dB，H= 60 km 所以 使用这种双绞线的链路的工作距离 约 60 km。 设 衰减为K，若想使双绞线的工作距离增大 到 20 0 km ， 则有K* 20 0 km= 3 0dB,K=0 . 15 dB /km，所以应当使衰减 降低到0. 15 dB /km。 第1章  计算机网络概述",
+      "topics": [
+        "t3",
+        "t2"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 13,
+      "printed": "13",
+      "status": "已读",
+      "method": "文字层",
+      "text": "13: 练习 5 ： 如果网络的传输速率为128Kbps,那么要传输 6 MB的数据大约要多少时间 ？ 答案： 6M*8bit/128Kbps=384s 第1章  计算机网络概述 练习 6 ： 下列几种说法中错误的是 (      ) 。 A. 世界上第一个计算机网络是 ARPAnet B.Internet 最早起源于 ARPAnet C. TCP/IP 参考模型分为 4 个层次 D. 国际标准化组织 (ISO) 设计出了 OSI/RM 参考模型，即 实际执行的标准 D",
+      "topics": [
+        "t7",
+        "t2"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 14,
+      "printed": "14",
+      "status": "已读",
+      "method": "文字层",
+      "text": "14: 某通信链路采用同步传输方式，数据帧结构包括： 4 字节的帧首部、有效数据载荷和 2 字节的帧尾部。若链路传输速率为 20kbps ，且不考虑帧间间隔，要传输一个大小为 20000 字节的文件，试计算：至少需要封装成多少个数据帧？总共需要传输的比特数是多少？整个传输过程至少需要多少时间？（问题至少需要，有效数据载荷就按照 MUT 最大 1500 字节算） 文件大小： 20000 字节。每帧最大有效载荷： 1500 字节。 所需帧数 = 20000/1500=13.3333 = 14 帧 前 13 帧每帧总长度 = 4 + 1500 + 2 = 1506 字节。 第 14 帧总长度 = 4 + 500 + 2 = 506 字节。 传输总字节数 = 13 × 1506 + 506 = 19578 + 506 = 20084 字节。 传输时间 = 总比特数 / 速率 = （ 20084*8 ） / 20000 = 8.0336 秒（约 8.03 秒）。 第 3 章 数据链路层",
+      "topics": [
+        "t2",
+        "t4"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 15,
+      "printed": "15",
+      "status": "已读",
+      "method": "文字层",
+      "text": "15: 网络设备在 OSI 体系中的位置 网络设备的功能层次 OSI 层次 地址类型 设备 传输层及以上 应用程序进程地址（端口） 网关 （协议转换器） 网络层 网络地址 （ IP 地址） 路由器 （三层交换机） 数据链路层 物理地址 （ MAC 地址） 网桥、交换机 （网卡） 物理层 无 中继器、集线器 、（网卡） 第1章  计算机网络概述",
+      "topics": [
+        "t6",
+        "t7"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 16,
+      "printed": "16",
+      "status": "已读",
+      "method": "文字层",
+      "text": "16: 计算机网络的拓扑结构 计算机网络 拓扑结构 指一个网络中各节点之间互连的 几何构形， 可表示出网络服务器、工作站 各种实体间 的网络配置和互相之间的连接和结构关系。 总线型拓扑结构 // 环形拓扑结构 // 星型拓扑结构 树形拓扑结构 // 网状拓扑结构 // 混合型结构 网络拓扑结构的常见类型及其特点： 总线型：所有设备共享一条传输介质，安装简单，但故障诊断困难。 星型：所有设备连接到中心节点，易于管理，但中心节点故障影响全网。 环型：设备形成闭合环路，数据传输有方向性，但单点故障影响全网。 网状型：设备间有多条路径，可靠性高，但成本高、结构复杂。",
+      "topics": []
+    },
+    {
+      "m": "m1",
+      "p": 17,
+      "printed": "17",
+      "status": "已读",
+      "method": "文字层",
+      "text": "17: 1 物理层概述 2 物理层接口特性 3 物理层常用标准（ RS-232 、 RS-449 、 RJ-45 ） 4 物理层连接设备 第 2 章 物理层",
+      "topics": [
+        "t3"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 18,
+      "printed": "18",
+      "status": "已读",
+      "method": "文字层",
+      "text": "18: 物理层的 主要功能 —— 为它的服务用户(即数据链路层的实体)在具体的物理媒体上提供 “ 透明 ” 传输比特流的能力 。 物理层的 作用 —— 尽可能屏蔽计算机网络使用的物理设备、传输介质和通信方式的差异， 使得数据链路层不必去考虑物理设备和传输介质的具体特性，而只要考虑完成本层的协议和服务 。 信道容量 信道的最大数据传输速率，是信道传输数据能力的极限、单位为位/秒(bps ) 1 物理层概述 第 2 章 物理层 物理层 传输的数据单元是比特",
+      "topics": [
+        "t3",
+        "t2"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 19,
+      "printed": "19",
+      "status": "已读",
+      "method": "文字层",
+      "text": "19: 2 、物理层接口特性； 开放系统中利用物理媒体实现物理连接的功能描述和执行连接的 规程 物理层协议规定的四个特性 机械特性：形状、尺寸、引脚数量与排列情况等 电气特性：信号电平、阻抗、传输速率、距离限制等 功能特性：物理接口上各条信号线的功能分配和确切定义，比如数据线、控制线、定时线等 规程特性：操作过程，比如信号线的工作规则、时序。 用来说明对于不同功能的各种可能事件的出现顺序 第 2 章 物理层 物理层 负责在物理介质上传输原始比特流，并定义电气、机械和时序接口的层次",
+      "topics": [
+        "t3",
+        "t2"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 20,
+      "printed": "20",
+      "status": "已读",
+      "method": "文字层",
+      "text": "20: 1 ： 以下 哪个选项不属于机械特性特性用来定义的（ ） 。 A. 接口部件的形状、尺寸 B. 接口部件的电平范围 C. 接口部件的形状引脚数目 D . 接口部件的引脚排列方式 2 ： 速率 为 12800bps 的调制解调器，若采用无校验位、一位停止位的异步传输方式，试计算 1 分钟内最多能传输多少 个 8 字节的字符 ? 答案 ： 12800bps*1*60=768000bit ( 8+1+1 )*8=80      768000/80=9600 个 第 2 章 物理层 B",
+      "topics": [
+        "t3",
+        "t2"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 21,
+      "printed": "21",
+      "status": "已读",
+      "method": "文字层",
+      "text": "21: 速率为 12800 bps的调制解调器，若采用无校验位、一位停止位的异步传输方式，试计算 1 分钟内最多能传输多少个汉字（双字节）?（异步传输见教材 P27 ） 1分钟传输的位数为 ： 12800 bps*1*60= 768,000 bit&#13; 由于每个汉字用双字节表示,所以在给定的异步传输方式下每个汉字需传输的位数为 ： (8+1+1)*2=20 1分钟传输的汉字数为 ： 768,000 /2 0= 38,400 个 第 3 章 数据链路层 在异步传输中，每个字符（或字节）的帧结构通常包括： 1位起始位 8位数据位（因为每个字节有8位） 0位或1位校验位（题目指出无校验位，所以为0位） 1位停止位 因此，每个字节需要传输的比特数为：1（起始位）+ 8（数据位）+ 1（停止位）= 10位。",
+      "topics": [
+        "t3",
+        "t2"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 22,
+      "printed": "22",
+      "status": "已读",
+      "method": "文字层",
+      "text": "22: 3 物理层常用标准 （ RS-232 、 RS-449 、 RJ-45 ） UTP与计算机连接，最常用的连接器为 RJ-45 第 2 章 物理层 4 物理层 连接设备 集线器 、中继器",
+      "topics": [
+        "t3"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 23,
+      "printed": "23",
+      "status": "已读",
+      "method": "文字层",
+      "text": "23: 物理层解决的问题 （1） 物理层考虑的是怎样才能在连接各种计算机的传输媒体上传输数据比特流 ，而不是指具体的传输媒体。因此物理层要考虑如何用电磁信号表示“1”或“0”； （ 2 ）考虑所采用的传输媒体的类型，如双绞线、同轴电缆、光缆等； （ 3 ）考虑与物理媒体之间接口，如插头的引脚数目和排列等； （ 4 ）考虑每秒发送的比特数目，即数据率等。 第 2 章 物理层",
+      "topics": [
+        "t3"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 24,
+      "printed": "24",
+      "status": "已读",
+      "method": "文字层",
+      "text": "24: 物理层协议的主要任务是什么 ？ （ 1 ） . 为数据端设备提供传送数据的通路，数据通路可以是一个物理媒体，也可以是多个物理媒体连接而成。 （ 2 ） . 传输数据，物理层要形成适合数据传输需要的实体，为数据传送服务。 （ 3 ） . 完成物理层的一些管理工作 。 第 2 章 物理层 MAC地址由 48 位二进制组成， 12 位十六进制数组成",
+      "topics": [
+        "t3"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 25,
+      "printed": "25",
+      "status": "已读",
+      "method": "文字层",
+      "text": "25: 决定局域网特性的三个主要技术是： 传输介质：指定了节点间的连接材料。 拓扑结构：定义了网络的布局形状。 介质访问控制方法：规定了如何使用传输介质。 传输介质和物理层的区别是： 传输介质是物理载体。在物理层的下面，而物理层是体系结构的第一层 传输介质中传输的是信号，但传输介质并不知道所传输的信号代表什么 物理层规定了电气特性，所以能够识别所传送的比特流 第 2 章 物理层",
+      "topics": [
+        "t3",
+        "t1"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 26,
+      "printed": "26",
+      "status": "已读",
+      "method": "文字层",
+      "text": "26: 1 ：数据链路层概述 2 ：数据链路层的 3 个基本问题 3 ：点对点信道的数据链路层协议 4 ：广播信道的数据链路层协议 5 ：数据链路层设备及配置 第 3 章 数据链路层",
+      "topics": [
+        "t4"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 27,
+      "printed": "27",
+      "status": "已读",
+      "method": "文字层",
+      "text": "27: 链路 是两个相邻节点之间的 物理线路 ，中间没有任何其他交换节点，在进行数据通信时，两台主机之间的通路往往是由许多链路串接而成的， 一条链路只是一条通路的组成部分 。链路称为物理链路； 数据链路 是指当需要再一条链路上传送数据时，除了必须具有一条物理链路之外，还必须有一些 规程或协议 来控制这些数据，以保证数据传输的正确性，将实现这些规程和协议的硬件和软件加到物理链路上，这样就构成了数据链路。 -- 使用适配器（即网卡）来实现这些协议的硬件和软件。 -- 一般的适配器都包括了数据链路层和物理层这两层 1 ：数据链路层概述 -- 链路和数据链路的区别 第 3 章 数据链路层",
+      "topics": [
+        "t3",
+        "t4"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 28,
+      "printed": "28",
+      "status": "已读",
+      "method": "文字层",
+      "text": "28: 数据链路层协议都需要解决 3 各基本问题 (1)帧定界（ 封装成帧） (2) 透明传输 (3) 差错控制 （ CRC ） 封装成帧(framing)就是在一段数据的前后分别添加首部和尾部，然后就构成了一个帧，确定帧的界限。 2 数据链路层的三个基本问题 第 3 章 数据链路层",
+      "topics": [
+        "t5",
+        "t4"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 29,
+      "printed": "29",
+      "status": "已读",
+      "method": "文字层",
+      "text": "29: 3 ：数据链路层 的五个功能 (1) 链路管理 (2) 帧定界（ 封装成帧） (3) 透明传输 ( 4 )流量控制 ( 5 ) 差错控制 第 3 章 数据链路层",
+      "topics": [
+        "t5",
+        "t8"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 30,
+      "printed": "30",
+      "status": "已读",
+      "method": "文字层",
+      "text": "30: 1. 在 OSI 参考模型中，数据链路层的数据服务单元 是 帧 。 VLAN 不能跨越 交换机 错 。 2. 以太网 MAC 帧的数据载荷部分的长度必须 在 46 字节 和 1500 字节之间。 第 3 章 数据链路层 3 ： 流量控制 的机制 ： 计算机网络中实现发送方和接收方速度一致性的一项基本机制，实现这种机制所采取的措施是接收方向发送方反馈信息。 以太网交换机通过 MAC 地址表来记录 MAC 地址与端口的对应关系，从而实现数据帧的快速转发。",
+      "topics": [
+        "t8",
+        "t4"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 31,
+      "printed": "31",
+      "status": "已读",
+      "method": "文字层",
+      "text": "31: 循环冗余检验CRC (Cyclic Redundancy Check) 在数据链路层传送的帧中，广泛使用了 循环冗余检验 CRC 的检错技术。 原理：在发送端，先把数据划分为组。假定每组 k 个比特。 假设待传送的一组数据 M = 101001 （现在 k = 6 ）。我们在 M 的后面再添加供差错检测用的 n 位 冗余码，然后构成一个帧发送出去。一共发送 (k + n) 位 。 原始数据 CRC 冗余码 发送数据 k 位 n 位 k + n 位 组帧发送",
+      "topics": [
+        "t5",
+        "t4"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 32,
+      "printed": "32",
+      "status": "已读",
+      "method": "文字层",
+      "text": "32: 冗余码的计算： 用二进制的模 2 运算进行 2 n （ 代表第n+1位上的二进制数是 1，后面n位都是0的二进制数 ） 乘 M 的运算，这相当于在 M 后面添加 n 个 0 。得到的 ( k + n ) 位的数除以事先选定好的长度为 ( n + 1) 位的 除数 P ，得出 商 是 Q 而 余数 是 R ，余数 R 比除数 P 少 1 位，即 R 是 n 位。将余数 R 作为冗余码拼接在数据 M 后面，一起发送出去。 原始数据 CRC k 位 n 位 除数 P n + 1 位 原始数据 00…0 CRC 余数 R n 位 发送方 k 位 n 位 除数 P n + 1 位 原始数据 CRC 余数 若余数 =0 ，接受 若余数 ≠ 0 ，丢弃 接收方 发送的数据",
+      "topics": [
+        "t5"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 33,
+      "printed": "33",
+      "status": "已读",
+      "method": "文字层",
+      "text": "33: 冗余码的计算举例 现在 k = 6, M = 101001 。 设 n = 3, 选定 除数 P = 1101 ， 被除数是 2 n M = 101001000 。 模 2 运算的结果是： 商 Q = 110101 ， 余数 R = 001 。 把余数 R 作为 冗余码 添加在数据 M 的后面发送出去。发送的数据是： 2 n M + R 即： 101001 001 ，共 ( k + n ) 位。 (3).  差错检测（续 3 ）",
+      "topics": [
+        "t5"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 34,
+      "printed": "34",
+      "status": "已读",
+      "method": "文字层",
+      "text": "34: 循环冗余检验的原理说明 (3).  差错检测（续 4 ） P ( 除数 ) 1101 110101 101001 000 2 n M ( 被除数 ) 1101 1110 1101 1110 1101 1100 1101 001 R ( 余数 ) ，作为 FCS Q ( 商 ) 原始数据 M = 101001 除数 P = 1101 得到： 发送数据 = 101001 001 模2除法具有下列三个性质： 1、它既不向上位借位，也不比较除数和被除数的相同位数值的大小，只要以相同位数进行相除即可。实际上就是异或 2 、当最后余数的位数小于除数位数时，除法停止。 3 、当被除数的位数小于除数位数时，则商数为0，被除数就是余数。 4 、只要被除数或部分余数的位数与除数一样多，且最高位为1，不管其他位是什么数，皆可商1。",
+      "topics": [
+        "t5"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 35,
+      "printed": "35",
+      "status": "已读",
+      "method": "文字层",
+      "text": "35: 练习 1 ： 要发送信息11001001，并且使用CRC多项式 X 3 + X 2 +X 1 + 1来检错 使用多项式长除来确定应该发送的信息块的内容。 参考：多项式 X 3 + X 2 +X 1 + 1 的系数 1111 请计算冗余码 解答： 1. 获取校验位数。主要通过多项式的最高次方来判断，题目中多项式 G (X)= X 3 + X 2 +X 1 + 1 ，X最高次方是3次方，所以检验位数 n= 3。 2. 先用0补齐数据。题中要发送的数据为11001001，校验位数为3，所以在数据末尾再添加上3个0，得到11001001 000。",
+      "topics": [
+        "t5"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 36,
+      "printed": "36",
+      "status": "已读",
+      "method": "文字层",
+      "text": "36: 3. 提取多项式的所有系数。题目中多项式 G (X)= X 3 + X 2 +X 1 + 1 ，也就是 G (X)=1* X 3 + 1 *X 2 +1*X 1 +1*X 0 ，系数就是乘号前面的数字，提取出1 1 11，作为除数 P=1111 。 4. 模 2 除法 运算。将第二步结果11001001 000 除以第三步结果 1111 （异或） ，得到余数为 101 。 应该发送的信息块的内容为：11001001 101 P ( 除数 ) 1111 10100111 11001001 000 2 n M ( 被除数 ) 1111 1 110 1111 1010 1111 10 10 1111 10 10 1111 R ( 余数 ) ，作为 FCS Q ( 商 ) 101",
+      "topics": [
+        "t5"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 37,
+      "printed": "37",
+      "status": "已读",
+      "method": "文字层",
+      "text": "37: 练习 2 ： 假设待传送的数据 M = 1011011001 （共 10 bit ）。设 G(x) = 100111 ，请根据 CRC 的计算发送数据序列是多少？ 解答： G(x) 即为生成多项式； G （ x ） =1*X 5 +0*X 4 +0*X 3 +1*X 2 +1*X 1 +1*X 0 最高次幂为 5 ，所以检验位为 n=5, 将 M 后补 5 个 0 ，要发送的数据为： 101101100100000 作为被除数，除数即为 G （ x ），即 100111 ，两者进行模 2 除法，得到商为 1010110001 ，余数 R=10111 ， 作为冗余码添加在数据 M 的后面发送出去， 所以应发送数据序列是 101101100110111",
+      "topics": [
+        "t5"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 38,
+      "printed": "38",
+      "status": "已读",
+      "method": "文字层",
+      "text": "38: 练习 1 ： 发送 的数据是 1101011011, 采用 CRC 检验，生成多项式是 10011, 那么最终发送 的数据 应是 ( ) 。 A.1101 0110 1110 10              B.1101 0110 1101 10 C. 1111 0011 0111 00 D. 1101 0110 1111 10 第 3 章 数据链路层 D",
+      "topics": [
+        "t5",
+        "t4"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 39,
+      "printed": "39",
+      "status": "已读",
+      "method": "文字层",
+      "text": "39: 练习 4: 已知 循环冗余校验（CRC）的除数为1011。现接收到A、B两个序列： A： 1100111011 B： 1010110100 试问经过CRC校验后，这两个序列中哪个是正确的，哪个是错误的？（请在答题纸上书写其过程）并说明 CRC 校验和校验和方法的相同点？ 答案：A：余数不为0，A序列错误 B ：余数为0， B序列正确 第 3 章 数据链路层 用接收到的序列与除数模 2 除法，余数为 0 ，则序列正确，若余数不为 0 ，则序列错误 相同点：核心目标一致，实现逻辑相似，不纠错，额外开销可控；",
+      "topics": [
+        "t5",
+        "t4"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 40,
+      "printed": "40",
+      "status": "已读",
+      "method": "文字层",
+      "text": "40: 练习 5 ： 某 以太网拓扑及交换机当前转发表如下图所示，主机 00-e1-d5-00-23-a1 向主机 00-e1-d5-00-23-c1 发送 1 个数据帧，主机 00-e1-d5-00-23-c1 收到该帧后，向主机 00-e1-d5-00-23-a1 发送一个确认帧，交换机对这两个帧的转发端口分别是（ ） 。 00-a1-d5-00-23-a1 00-e1-d5-00-23-b1 00-e1-d5-00-23-c1 交换机 1 2 3 A. { 3} 和 {1} B . {2,3} 和 {1} C. {2,3} 和 {1,2}\t\t           D. {1,2,3} 和 {1} 第 3 章 数据链路层 B",
+      "topics": [
+        "t8",
+        "t4"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 41,
+      "printed": "41",
+      "status": "已读",
+      "method": "文字层",
+      "text": "41: 主机 00-e1-d5-00-23-a1 给主机 00-e1-d5-00-23-c1 发送 1 个数据帧，该数据帧从交换机的端口 1 进入交换机，交换机取出帧的源 MAC 地址 00-e1-d5-00-23-a1 ，将其与帧进入交换机的端口的端口号 1 作为一条记录存储到帧交换表中，如下图所示， 练习 5 解析过程 然后提取帧的目的 MAC 地址 00-e1-d5-00-23-c1 ，在帧交换表中查找该目的地址的记录，但是找不到，于是就进行“盲目地转发”，也就是从除该帧进入交换机的端口 1 外的其他所有端口（端口 2 和端口 3 ）转发该帧。",
+      "topics": [
+        "t8",
+        "t4"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 42,
+      "printed": "42",
+      "status": "已读",
+      "method": "文字层",
+      "text": "42: 练习 5 解析过程 然后提取帧的目的 MAC 地址 00-e1-d5-00-23-a1 ，在帧交换表中查找该目的地址的记录，可以找到，并且记录中的端口号 1 与该帧进入交换机的端口号 3 不同，于是就进行“明确地转发”，也就是从交换机的端口 1 转发该帧。 主机 00-e1-d5-00-23-c1 收到主机 00-e1-d5-00-23-a1 发来的数据帧后，向主机 00-e1-d5-00-23-a1 发送 1 个确认帧，该确认帧从交换机的端口 3 进入交换机，交换机取出帧的源 MAC 地址 00-e1-d5-00-23-c1 ，将其与帧进入交换机的端口的端口号 3 作为一条记录存储到帧交换表中，如下图所示，",
+      "topics": [
+        "t8",
+        "t4"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 43,
+      "printed": "43",
+      "status": "已读",
+      "method": "文字层",
+      "text": "43: PPP 协议的特点 现在全世界使用得最多的数据链路层协议是 点对点协议 PPP (Point-to-Point Protocol) 。 用户使用拨号电话线接入因特网时，一般都是使用 PPP 协议。 第 3 章 数据链路层",
+      "topics": [
+        "t4"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 44,
+      "printed": "44",
+      "status": "已读",
+      "method": "文字层",
+      "text": "44: 练习： 下列 关于虚拟局域网 (VLAN) 的说法 中不 正确的是 (   ) 。 A. 虚拟局域网建立在交换技术的基础上 B. 虚拟局域网通过硬件方式实现逻辑分组与管理 C. 虚拟网的划分与计算机的实际物理位置无关 D. 虚拟局域网中的 计算机 可以处于不同的局域网 中 练习： 决定 局域网特性有三个主要技术，它们 是 传输介质 、 拓扑结构 、 介质 访问控制方法 。 练习： 高速 以太网使用的 MAC 帧格式与标准以太网的 帧格式 完全相同 。 第 3 章 数据链路层 B",
+      "topics": [
+        "t4"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 45,
+      "printed": "45",
+      "status": "已读",
+      "method": "文字层",
+      "text": "45: 练习 8 ： 在 路由器互连的多个局域网的结构中，要求每个局域网 ( ) 。 A. 物理层协议可以不同，而数据链路层及其以上的高层协议必须相同 B. 物理层、数据链路层、网络层协议可不同，而网络层以上的高层协议必须相同 C. 物理层、数据链路层协议可以不同，而数据链路层以上的高层协议必须相同 D. 物理层、数据链路层、网络层及高层协议都可以不同 第 3 章 数据链路层 D 解析：在由路由器互联的多局域网结构中，路由器工作在网络层，负责根据 IP 地址进行路由选择。物理层协议（如传输介质）和数据链路层协议（如以太网、 WiFi ）可以不同，但网络层及以上协议（如 IP 、 TCP ）必须相同，以确保跨网络的数据正确封装和路由。",
+      "topics": [
+        "t3",
+        "t4"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 46,
+      "printed": "46",
+      "status": "已读",
+      "method": "文字层",
+      "text": "46: 5 使用 广播信道的数据链路层 CSMA/CD ： 说明 CSMA/CD 的含义和工作原理 。 表示 Carrier Sense Multiple Access with Collision Detection。 “ 多点接入”表示许多计算机以多点接入的方式连接在一根总线上。 “ 载波监听”是指每一个站在发送数据之前先要检测一下总线上是否有其他计算机在发送数据，如果有，则暂时不要发送数据，以免发生碰撞。 总线上并没有什么“载波”。因此， “载波监听”就是用电子技术检测总线上有没有其他计算机发送的数据信号。 第 3 章 数据链路层 (1) 若媒体空闲，则传输，否则转 (2) ； （ 2 ）若媒体忙，一直监听直到信道空闲，然后立即传输； (3) 若在传输中监听到干扰 ，则发干扰信号通知所有站点， 等待随机时间后重发 。",
+      "topics": [
+        "t4"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 47,
+      "printed": "47",
+      "status": "已读",
+      "method": "文字层",
+      "text": "47: 5 使用 广播信道的数据链路层 第 3 章 数据链路层 CSMA/CD （载波监听多路访问 / 冲突检测）是以太网 （ Ethernet ）的核心介质访问控制协议，核心思想是 “ 先听后发，边发边听，冲突停发，随机重发 “ ； 适用拓扑： CSMA/CD 适用于 总线型拓扑。",
+      "topics": [
+        "t4"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 48,
+      "printed": "48",
+      "status": "已读",
+      "method": "文字层",
+      "text": "48: 练习 1 ： 以太网 媒体访问控制技术 CSMA/CD 的机制是 （ ） 。 A . 预约带宽 B. 争用 带宽 C. 循环使用带宽 D . 按优先级分配带宽 第 3 章 数据链路层 B 练习 2 . 数据链路层采用选择重传(SR)协议传输数据,发送方已发送了0~ 5 号数据帧，现已收到1号帧的确认，而0、2号帧依次超时，则此时需要重传的帧数是 2 。 总线型的网络拓扑结构中， 所有节点共享一条传输介质",
+      "topics": [
+        "t2",
+        "t4"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 49,
+      "printed": "49",
+      "status": "已读",
+      "method": "文字层",
+      "text": "49: 1 、 虚拟互联网 2 、网络层提供的两种服务 3 、 IP 地址 4 、划分子网 构造超网 5 、网络层协议 6 、网络连接设备及路由协议配置 第 4 章 网络层",
+      "topics": [
+        "t6",
+        "t7"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 50,
+      "printed": "50",
+      "status": "已读",
+      "method": "文字层",
+      "text": "50: 2 、网络层提供的两种服务 在计算机网络领域，网络层应该向运输层提供怎样的服务（“面向连接”还是“无连接”）曾引起了长期的争论。 虚电路 数据报 ： 各个数据独立传输，网络安全由主机负责。 .在网络中传输包可通过虚电路和数据报两种方式传输。 第 4 章 网络层",
+      "topics": [
+        "t8"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 51,
+      "printed": "51",
+      "status": "已读",
+      "method": "文字层",
+      "text": "51: 虚电路服务与数据报服务的对比 对比的方面 虚电路服务 数据报服务 思路 可靠通信应当由网络来保证 可靠通信应当由用户主机来保证 连接的建立 必须有 不需要 终点地址 仅在连接建立阶段使用，每个分组使用短的虚电路号 每个分组都有终点的完整地址 分组的转发 属于同一条虚电路的分组均按照同一路由进行转发 每个分组独立选择路由进行转发 当结点出故障时 所有通过出故障的结点的虚电路均不能工作 出故障的结点可能会丢失分组，一些路由可能会发生变化 分组的顺序 总是按发送顺序到达终点 到达终点时不一定按发送顺序 端到端的差错处理和流量控制 可以由网络负责，也可以由用户主机负责 由用户主机负责 第 4 章 网络层",
+      "topics": [
+        "t9",
+        "t8"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 52,
+      "printed": "52",
+      "status": "已读",
+      "method": "文字层",
+      "text": "52: 3 IP 地址 IP 地址就是给每个连接在因特网上的主机（或路由器）分配一个在全世界范围是唯一的 32 位的标识符。 网络层及以上层次使用的地址是 IP 地址，是一种逻辑地址，放在 IP 数据报的首部。 IPv4地址有 4 个字节（ 32 位的二进制）组成 ，通常用点分十进制表示。私有 IP 地址范围包括 10.0.0.0/8 、 172.16.0.0/12 和 192.168.0.0/16 。 IPV6的地址长度为 128 位。 其中“网络号＋主机号全 0 和全1”分别表示 网络号、直接广播地址 ；回路地址的网络号为 127 ； 第 4 章 网络层 在因特网中，路由器通常利用 目的IP地址 进行路由选择。 主机212.111.44.136，所在网络的广播地址为 212.111.44.255",
+      "topics": [
+        "t6"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 53,
+      "printed": "53",
+      "status": "已读",
+      "method": "文字层",
+      "text": "53: net-id 24 位 host-id 24 位 net-id 16 位 net-id 8 位 0 A 类地址 host-id 16 位 B 类地址 C 类地址 1 1 0 host-id 8 位 D 类地址 1 1 1 0 多 播 地 址 E 类地址 保 留 为 今 后 使 用 1 1 1 1 0 1 A 类 50% C 类 12.5% B 类 25% D 类 E 类 单播地址 分类的 IP 地址 IP 地址的分类及各类地址的范围： A 类： 1.0.0.0 - 126.255.255.255 （首位为 0 ，前四位 0000 ） B 类： 128.0.0.0 - 191.255.255.255 （前两位为 10 ，前四位 1000 ） C 类： 192.0.0.0 - 223.255.255.255 （前三位为 110 ，前四位 1100 ） D 类： 224.0.0.0 - 239.255.255.255 （组播地址，前四位 1110 ） E 类： 240.0.0.0 - 255.255.255.255 （保留地址，前四位 1111 ） IP 地址分类基于第一个字节的高位比特。共 5 类。",
+      "topics": []
+    },
+    {
+      "m": "m1",
+      "p": 54,
+      "printed": "54",
+      "status": "已读",
+      "method": "文字层",
+      "text": "54: 第 4 章 网络层 广播地址 子网内所有主机位为1的地址。 例： C 类 IP 地址 192.168.100.0 ，对应的子网掩码为 255.255.255.0 。地址范围从 192.168.100.0 到 192.168.100.255 。广播地址是主机位全为 1 的地址，即 192.168.100.255 。",
+      "topics": [
+        "t6"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 55,
+      "printed": "55",
+      "status": "已读",
+      "method": "文字层",
+      "text": "55: IPv6 仍支持 无连接的 传送 。 将 协议数据单元 PDU 称为 分组 (packet ) 。 主要变化（ 1/2 ）： 更大的地址空间 。 将地址从 IPv4 的 32 位 增大到了 128 位 扩展的地址层次结构。 可以划分为 更多的层次。 灵活的首部格式 。 定义 了许多可选的 扩展首部。 对扩展和选项 的改进 。 允许 数据报包含有选项的控制信息，其选项放在 有效载荷 中 。 IPv6 的基本首部",
+      "topics": [
+        "t10",
+        "t1"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 56,
+      "printed": "56",
+      "status": "已读",
+      "method": "文字层",
+      "text": "56: 主要变化 （ 2/2 ）： 允许 协议继续扩充 。 更好地适应新的 应用。 支持即插即用 （即自动配置） 。 不 需要使用 DHCP 。 支持资源的预分配 。 支持 实时视像等 要求保证 一定的带宽和时延的应用。 IPv6 首部改为 8 字节对齐。 首部长度必须是 8 字节的整数倍 。 简化了报文头 。 IPv6 的基本首部",
+      "topics": [
+        "t11",
+        "t2"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 57,
+      "printed": "57",
+      "status": "已读",
+      "method": "文字层",
+      "text": "57: IP地址和硬件地址的区别： ⑴IP地址放IP数据报的首部，而硬件地址则放在MAC帧的首部 ⑵在网络层和网络层以上使用IP地址，数据链路层及以下使用硬件地址。 因为在因特网上，是使用IP地址独一无二的标识每个主机（或路由器），但在发送数据时，使用IP地址的IP数据报向下要交给数据链路层，被封装成MAC帧，而MAC帧在具体的物理网络（如局域网）中传送时使用的是物理地址。连接在通信链路上的设备（主机或路由器）在接收MAC帧时，其根据是MAC帧首部中的硬件地址。只有在剥去MAC帧首部和尾部后将MAC层的数据上交给网络层，网络层才能在IP数据报中找到源IP地址和目的IP地址。 第 4 章 网络层",
+      "topics": [
+        "t4",
+        "t1"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 58,
+      "printed": "58",
+      "status": "已读",
+      "method": "文字层",
+      "text": "58: 4 划分子网和构造超网 1 ） 划分子网 2 ） 使用子网时分组转发 3 ） 无分类编址 CIDR （构造超网） 第 4 章 网络层",
+      "topics": [
+        "t6"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 59,
+      "printed": "59",
+      "status": "已读",
+      "method": "文字层",
+      "text": "59: 练习： 使用 子网规划的目的是什么（  ） ? A. 将大的网络分为多个更小的网络 B . 提高 IP 地址的利用率 C. 增强网络的可管理性 D . 以上都是 C 类地址，子网掩码的表示方式 255.255.255.0 ，对应超网（ CIDR ）的表示方式是 /24 第 4 章 网络层 D",
+      "topics": [
+        "t6"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 60,
+      "printed": "60",
+      "status": "已读",
+      "method": "文字层",
+      "text": "60: 1 ： 一个单位申请了一个 201.96.68.0 的 C 类网址，试将其划分为 6 个逻辑子网，并完成如下要求： ①写出子网的子网掩码 255.255.255.224 ②划分子网后共损失的 IP 地址个数。 因为有 6 个子网，所以需要 3 位做子网号，余下 5 位做主机号，本来的 IP 地址个数为（ 2^8-2 ），加入子网规划后的 IP 地址个数为（ 2^3-2 ） * （ 2^5-2 ），因此损失了（ 2^8-2 ） - （ 2^3-2 ） * （ 2^5-2 ） =74 个 IP 地址； 第 4 章 网络层",
+      "topics": [
+        "t6"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 61,
+      "printed": "61",
+      "status": "已读",
+      "method": "文字层",
+      "text": "61: 2 ： 某一网络地址块 192.168.75.0 中 3 台主机，它们的 IP 地址分别为 A ： 192.168.75.18  B: 192.168.75.146  C: 192.168.75.161 子网掩码均为 255.255.255.240 ① 3 台主机 A 、 B 、 C 分属几个网段？ 255 ． 255 ． 255 ． 240 表示前 28 位为网络号 ， 18= 0001 0010 ； 146= 1001 0010 ； 161=1010 0001 所以 共有 3 个子网； ②主机 C 的网络地址为多少？ 主机 C 的网络地址为 192.168.75.160 。 ③若在网络中另加入一台主机，其 IP 地址设为 192.168.75.164, 它的广播地址是多少？ 164=10100100 ，而 10101111 ＝ 175 广播地址是 192.168.75.175 ； 第 4 章 网络层",
+      "topics": [
+        "t6"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 62,
+      "printed": "62",
+      "status": "已读",
+      "method": "文字层",
+      "text": "62: 超网的计算和划分。下面列举几例说明计算超网的方法： 1 ． 由 2048 个 C 类网络组成，从 193.24.0.0 到 193.31.255.0 ，哪个掩码可此地址范围？ 参考解答： 给出地址范围从 193.24.0.0 这个网络开始，首先看（ 24 ） = （ 00011000 ）后面三个 Bit 位刚好为 0 ，如果全为 1 的话，即加上 7 ： 24+7=31 。刚好覆盖了整个地址范围。所以结果 为： 193.24.0.0/13 第 4 章 网络层",
+      "topics": [
+        "t6"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 63,
+      "printed": "63",
+      "status": "已读",
+      "method": "文字层",
+      "text": "63: 练习 2 ： 设有 6 个 C 类网络，网络地址为 198.48.1.0 ， 198.48.2.0 ， 198.48.3.0 ， 198.48.4.0 ， 198.48.5.0 ， 198.48.6.0 ，现要求构造为一个超网，请写出子网掩码及该超网的网络地址。 因为这六个网络为 C 类网络，所以 C 类网络的默认子网掩码是 255.255.255.0 ，即网络位是 24 位，主机位是 8 位； 6 个 C 类网络构造一个超网， 23=8>6 ，所以借用 3 位作为超网号，因为超网是借用网络号来构造超网，所以网络位是 24-3=21 位，所以子网掩码是 255.255.248.0 。 192.48.1.0 与 255.255.248.0 进行相与操作 ，得到 该超网的地址是 192.48.0.0 第 4 章 网络层",
+      "topics": [
+        "t6"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 64,
+      "printed": "64",
+      "status": "已读",
+      "method": "文字层",
+      "text": "64: 网际协议 IP 是 TCP/IP 体系中两个最主要的协议之一。与 IP 协议配套使用的还有四个协议： 地址解析协议 ARP--IP 地址转换为物理地址 (Address Resolution Protocol) 逆地址解析协议 RARP (Reverse Address Resolution Protocol) 网际控制报文协议 ICMP (Internet Control Message Protocol) 网际组管理协议 IGMP (Internet Group Management Protocol) 5 、网络层协议 第 4 章 网络层",
+      "topics": [
+        "t7",
+        "t1"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 65,
+      "printed": "65",
+      "status": "已读",
+      "method": "文字层",
+      "text": "65: ICMP （ Internet Control Message Protocol ） 传递控制消息 可达性测试 传送路由状态信息 超时通知 不可达通知 封装在 IP 中进行传输 ARP （ Address Resolution Protocol ） 为已知的 IP 地址确定相应的 MAC 地址 将IP地址转换为 MAC 地址 ( 物理地址 ) 的协议 RARP （ Reverse Address Resolution Protocol ） 为已知的 MAC 地址确定相应的 IP 地址 IGMP （ Internet Group Management Protocol ） 多播组管理 检查网络连通性的应用程序是 ping 第 4 章 网络层 在 TCP/IP 协议中，用于在主机之间传送控制消息，提供可能发生在通信环境中的各种问题反馈的协议是 ICMP",
+      "topics": [
+        "t7",
+        "t1"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 66,
+      "printed": "66",
+      "status": "已读",
+      "method": "文字层",
+      "text": "66: 6 、网络连接设备及路由协议配置 第三层交换机与路由器对比 路由器的功能主要为： （1）建立并维护路由表； （2）提供网络间的分组转发功能。 第三层交换的主要功能： （1）分组转发； （2）路由处理； （3）安全服务； （4）特殊服务。 用于实现网络层互连的设备是路由器； 在因特网中，路由器通常利用目的IP地址进行路由选择。 第三层交换机对那些更需要高分组转发速度，而不是对网络管理和安全有很高要求的应用场所，如内部网主干部分，使用第三层交换机是最佳选择。然而，当应用于Internet接入，需要能对性能和安全性进行更好的控制时，路由器仍是最好的选择。 第 4 章 网络层",
+      "topics": [
+        "t7",
+        "t12"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 67,
+      "printed": "67",
+      "status": "已读",
+      "method": "文字层",
+      "text": "67: 练习 1 （1）某链路表中有转发接口相同的4条路由表项，其目的网络地址分别为3 6 .23 5 .32.0/21、3 6 .23 5 .40.0/21、3 6 .23 5 .48.0/21和3 6 .23 5 .56.0/21，将改4条路由聚合后的目的网络地址为？ （1）36.235 . 32.0/19 解析：将用十进制表示的4个目的网络地址的后两个字节用二进制表示， 36.235.00100000.00000000/21 36.235.00101000.00000000/21 36.235.00110000.00000000/21 36.235.00111000.00000000/21 进行路由地址聚合,将相同的位进行合并,得到 36.235.00100000.00000000/19,即 36.235.32.0/19。 第 4 章 网络层",
+      "topics": [
+        "t6",
+        "t7"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 68,
+      "printed": "68",
+      "status": "已读",
+      "method": "文字层",
+      "text": "68: （2）已知地址块中的一个地址是140.120.84.24/20。试求出这个地址块中的最小地址和最大地址。地址掩码是什么？地址块中共有多少个地址？相当于多少个C类地址？ (2): 由地址块地址可知，前 20 位是网络地址，后 12 位为主机地址 因此前 20 位固定为 140.120.01010000.0 即 140.120.80.0 最小地址为 140.120.01010000.0000000 0 即为 140.120.80. 0 ，最大地址为 140.120.01011111.1111111 1 即为 140.120.95.25 5 。地址掩码为前 20 位为 1 ，即 255.255.240.0 地址块中地址位一共有 12 位，因此共有 2 12 个地址可为用户使用，即 409 6 个地址， C 类地址的特点是主机号为 8 位，即为 2^8=256 个因此 4096/256=16, 结论是本地址块相当于 16 个 C 类地址 第 4 章 网络层",
+      "topics": [
+        "t6"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 69,
+      "printed": "69",
+      "status": "已读",
+      "method": "文字层",
+      "text": "69: 练习 2 将 IP地址空间202.118.1.0/24 划分为2个子网，分别分配给局域网1、局域网2，每个局域网需分配的IP地址数不少于120个.请给出子网划分结果，说明理由或给出必要的计算过程 第 4 章 网络层",
+      "topics": [
+        "t6"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 70,
+      "printed": "70",
+      "status": "已读",
+      "method": "文字层",
+      "text": "70: （1）网络地址位数是24位，由于IP地址是32位，因此其主机号部分就是8位。由于主机号全0和全1的地址不分配。因此8位主机号所能表示的主机数就是2的8次方减2，即254台。 将此地址空间分别分配给局域网1、局域网2，每个局域网需分配的IP地址数不少于120个，则使用一位表示子网号，其中的7位表示主机号，所以划分的两个网段是：202.118.1.0/25和202.118.1.128/25 子网掩码是：255.255.255.128。 第 4 章 网络层",
+      "topics": [
+        "t6"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 71,
+      "printed": "71",
+      "status": "已读",
+      "method": "文字层",
+      "text": "71: 路由选择协议 静态 动态： RIP 、 OSPF 动态 路由选择 需要维护整个网络的拓扑结构信息 。 练习 1 ： 在 因特网中，路由器通常利用以下哪个字段进行 路由 选择？ （ ） 。  A. 目的 IP 地址 B. 源 IP 地址  C. 源 MAC 地址 D. 目的 MAC 地址  第 4 章 网络层 A",
+      "topics": [
+        "t7"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 72,
+      "printed": "72",
+      "status": "已读",
+      "method": "文字层",
+      "text": "72: 练习 2 ： 设 网络中路由器 B 的路由表有如下项目 , 表 1 所示。现在 B 收到从 C 发来的路由信息如表 2 所示 。求 路由器 B 更新后的路由表。请写出详细步骤 。 <N1,8> 是到达 N1 网络所需跳数是 8 的适量表达方式 第 4 章 网络层 表 1 （ B 的路由表） 表 2 （ C 的路由信息） 目的网络 距 离 下一跳路由 目的网络 距 离 N1 8 A N2 5 N2 3 C N3 9 N6 9 F N6 5 N8 5 E N9 6 N9 5 F 网上类似题目解析参考： https://blog.csdn.net/weixin_69884785/article/details/135416944",
+      "topics": [
+        "t7"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 73,
+      "printed": "73",
+      "status": "已读",
+      "method": "文字层",
+      "text": "73: 解答 （ 1 ）修改 C 的路由表，所有距离 +1 ，下一跳路由改为 C: 目的网络 距 离 下一跳路由 N2 6 C N3 10 C N6 6 C N9 7 C （ 2 ）用修改后 C 的路由表第 1 项： N2  6  C 更新 B 的路由表： N2 出现在 B 的路由表中，并且下一跳路由相同都是 C ，用新收到的项目替换原来的，所以 B 的路由表中第 2 项变为： N2  6  C （ 3 ）用修改后 C 的路由表第 2 项： N3  10  C 更新 B 的路由表： N3 没有出现在 B 的路由表中，将该项添加在 B 的路由表中。",
+      "topics": [
+        "t7"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 74,
+      "printed": "74",
+      "status": "已读",
+      "method": "文字层",
+      "text": "74: （ 4 ）用修改后 C 的路由表第 3 项： N6  6  C 项更新 B 的路由表： N6 出现在 B 的路由表中，下一跳路由不相同，距离小于原项目，所以 B 的路由表中第 3 项变为： N6  6  C 。 （ 5 ） 用修改后 C 的路由表第 4 项： N9  7  C 更新 B 的路由表： N9 出现在 B 的路由表中，下一跳路由不相同，距离大于原项目，所以 B 的路由表中第 5 项不变。 更新后 B 的路由表： 目的网络 距 离 下一跳路由 N1 8 A N2 6 C N3 10 C N6 6 C N8 5 E N9 5 F",
+      "topics": [
+        "t7"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 75,
+      "printed": "75",
+      "status": "已读",
+      "method": "文字层",
+      "text": "75: 第 4 章 网络层 某公司有技术部、市场部、财务部三个部门，每个部门约 30 台计算机。请设计一个网络方案，实现部门间隔离，并说明使用的技术和设备。 使用 VLAN 技术隔离各部门；使用三层交换机实现 VLAN 间通信；每个部门一个子网，如：技术部 192.168.1.0/26 ，市场部 192.168.1.64/26 ，财务部 192.168.1.128/26 。",
+      "topics": [
+        "t6",
+        "t7"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 76,
+      "printed": "76",
+      "status": "已读",
+      "method": "文字层",
+      "text": "76: 有一公司需要创建内部网络，该公司包括工程技术部、市场部、售后部、财务部和办公室 5 个部门，每个部门有 20 ～ 30 台计算机。试问： （ 1) 若要将几个部门从网络上分开，且分配给该公司使用的地址为一个 C 类地址，网络地址为 193.169.161.0, 则如何划分网络 ? 可以将几个部门分开 ? （ 2) 确定各部门的网络地址和子网掩码，并写出分配给每个部门网络中的主机 IP 地址范围。 第 4 章 网络层 解：（ 1) 可以采用划分子网的方法对该公司的网络进行划分。因为该公司包括 5 个部门，所以共需要划分为 5 个子网。 （ 2) 已知网络地址 193.169.161.0 是一个 C 类地址，所需的子网数为 5, 每个子网的主机数为 20 ～ 30 。子网号的比特数为 3, 即最多有 2 3 =8 个可分配的子网，主机号的比特数为 5, 因为主机号不能为全 0 或全 1, 所以每个子网最多有 2 5 -2=30 个可分配的 IP 地址。",
+      "topics": [
+        "t6"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 77,
+      "printed": "77",
+      "status": "已读",
+      "method": "文字层",
+      "text": "77: 第 4 章 网络层 网络位 + 子网位为 24+3=27 ，所以 5 个部门子网的子网掩码均为 255.255.255.224, 各部门的网络地址与部门主机的 IP 地址范围可分配如下： 部门 部门网络地址 主机 IP 地址范围 工程技术部 193.169.161.0 193.169.161.1~193.169.161.30 市场部 193.169.161.32 193.169.161.33~193.169.161.62 客服部 193.169.161.64 193.169.161.65~193.169.161.94 财务部 193.169.161.96 193.169.161.97~193.169.161.126 办公室 193.169.161.128 193.169.161.129~193.169.161.158",
+      "topics": [
+        "t6"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 78,
+      "printed": "78",
+      "status": "已读",
+      "method": "文字层",
+      "text": "78: 练习 3 计算IP地址为191.23.181.13，子网掩码为255.255.192.0的网络地址、直接广播地址、主机号、子网内的最后一个可用IP地址。 假设Internet的两个自治系统构成的网络如图所示，自治系统AS1由路由器R1连接两个子网构成；自治系统AS2由路由器R2、R3互联并连接3个子网构成。各子网地址、R2的接口名、R1与R3的部分接口IP地址如图所示。 第 4 章 网络层",
+      "topics": [
+        "t6"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 79,
+      "printed": "79",
+      "status": "已读",
+      "method": "文字层",
+      "text": "79: 请回答下列问题。 （1）假设路由表结构如下表所示。请利用路由聚合技术，给出R2的路由表，要求包括到达图中所有子网的路由，且路由表中的路由项尽可能少。 （2）若R2收到一个目的IP地址为194.17.20.200的IP分组，R2会通过哪个接口转发该IP分组？ （3）R1与R2之间利用哪个路由协议交换路由信息？该路由协议的报文被封装到哪个协议的分组中进行传输？ 第 4 章 网络层",
+      "topics": [
+        "t6",
+        "t7"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 80,
+      "printed": "80",
+      "status": "已读",
+      "method": "文字层",
+      "text": "80: 练习 4 ： 在 互联网中，一个路由器的路由表通常包含 ( ) 。 A. 目的网络和到达目的网络的完整路径 B. 所有目的主机和到达该目的主机的完整路径 C. 目的网络和到达该目的网络路径上的下一个路由器的 MAC 地址 D. 目的网络和到达该目的网络路径上的下一个路由器的 IP 地址 练习 5 ： 某 自治系统采用 RIP 协议，若该自治系统内的路由器 R1 收到其邻居路由器 R2 的 距离矢量中包含信息＜ net1 ， 16 ＞，则可能得出的结论是（ ） 。 A. R2 可以经过 R1 到达 net1 ，跳数为 17 B. R2 可以到达 net1 ，跳数为 16 C. R1 可以经过 R2 到达 net1 ，跳数为 17 D. R1 不能经过 R2 到达 net1 第 4 章 网络层 D D",
+      "topics": [
+        "t7"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 81,
+      "printed": "81",
+      "status": "已读",
+      "method": "文字层",
+      "text": "81: 练习 6. 在子网 193.169.4.0/30 中，能接收目的地址为 193.169.4.3 的 IP 分组的最大 主机数 是 ( ) 。 A . 0\t\t            B. 1 C . 4 D . 2 练习 7. 某主机的 IP 地址为 182.82.77.55, 子网掩码为 255.255.252.0 。若该主机向其所在子网发送广播分组 , 则目的地址可以是 (    ) 。 A.182.82.76.0 B. 182.82 .76.255 C. 182.82 .79.255 D. 182.82.77.255 第 4 章 网络层 D 每个子网中忽略子网内全为 0 和全为 1 的地址剩下的就是有效主机地址 , 本题中由于子网的比特数是 30, 因此用于主机的只有 2 位 , 即 00, 01, 10, 11, 有效主机地址是 2 个 , 这里 193.169.4.3 显然是其广播地址 , 因此答案是 D 根据子网掩码为 255.255.1111 1100.0 得出网络位占 22 位 ，主机 IP 为 182.82.0100 11 01.55 。如果主机向子网发送广播分组，则目的 IP 地址的主机号要全部置 1 ， 182.82.0100 11 11.1111 1111 即为 180.80.79.255 。 C",
+      "topics": [
+        "t6"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 82,
+      "printed": "82",
+      "status": "已读",
+      "method": "文字层",
+      "text": "82: 第 5 章 传输层 传输层概述 用户数据报协议 UDP 传输控制协议 TCP",
+      "topics": [
+        "t8"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 83,
+      "printed": "83",
+      "status": "已读",
+      "method": "文字层",
+      "text": "83: 端口 端口是应用进程的标识 在网络层， IP 地址唯一标识了一台主机。 在传输层，端口标识主机上的唯一通信进程 本质上是一个存放在传输层首部的一个字段的值，包括 TCP 端口， UDP 端口。 端口占两个字节，范围是 0 － 65535 0 － 1023 为保留使用的端口 ( 具有固定的服务进程 ) ，通常用于某种应用的服务端 HTTP:80   DNS:53   SMTP:25    POP:110 1024 － 65535 为用户可以使用的端口 第 5 章 传输层",
+      "topics": [
+        "t8",
+        "t11"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 84,
+      "printed": "84",
+      "status": "已读",
+      "method": "文字层",
+      "text": "84: 2： UDP 协议概述 “ 最简单的 ” Internet 传输协议 提供不可靠的数据传输，又称 “ 尽力而为的 ” 的服务 , 其本质是宁缺勿滥，尽力传输 UDP 协议允许 : 数据丢失 应用数据乱序到达 无连接的协议 在 UDP 收发双方之间 , 无需握手建立连接 每个 UDP 数据段的操作都互相独立 第 5 章 传输层",
+      "topics": [
+        "t8"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 85,
+      "printed": "85",
+      "status": "已读",
+      "method": "文字层",
+      "text": "85: 3： TCP 协议 TCP 协议的设计理念 TCP 协议首部 TCP 协议可靠传输控制 TCP 协议的流量控制 TCP 协议的拥塞控制 TCP 三次握手、四次挥手协议 （握手和挥手时，标识位的变化） 第 5 章 传输层 练习： TCP使用的流量控制协议是 可变大小的滑动窗口协议 简述 TCP 通信的三次握手过程。 （ 1 ）第一次握手：建立连接时，客户端 A 发送 SYN 包（ SYN=j ）到服务器 B ，并进入 SYN_SEND 状态，等待服务器 B 确认。（ 2 ）第二次握手：服务器 B 收到 SYN 包，必须确认客户 A 的 SYN （ ACK=j+1 ），同时自己也发送一个 SYN 包（ SYN=k ），即 SYN+ACK 包，此时服务器 B 进入 SYN_RECV 状态。（ 3 ）第三次握手：客户端 A 收到服务器 B 的 SYN ＋ ACK 包，向服务器 B 发送确认包 ACK （ ACK=k+1 ），此包发送完毕，客户端 A 和服务器 B 进入 ESTABLISHED 状态，完成三次握手。客户端与服务器开始传送数据。",
+      "topics": [
+        "t9",
+        "t10"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 86,
+      "printed": "86",
+      "status": "已读",
+      "method": "文字层",
+      "text": "86: 哪些层有流量控制 物理层：无流量控制。 数据链路层：有流量控制，相邻结点之间的流量控制。 网络层：有流量控制，整个网络中的流量控制。 传输层：有流量控制，端到端流量控制。 应用层：无流量控制。 第 5 章 传输层",
+      "topics": [
+        "t8",
+        "t3"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 87,
+      "printed": "87",
+      "status": "已读",
+      "method": "文字层",
+      "text": "87: 问题： 为什么建立连接协议是三次握手，而关闭连接却是四次握手呢？ 因为 服务端的 LISTEN 状态下的 SOCKET 当收到 SYN 报文的建连请求后，它可以把 ACK 和 SYN （ ACK 起应答作用，而 SYN 起同步作用）放在一个报文里来发送。但关闭连接时，当收到对方的 FIN 报文通知时，它仅仅表示对方没有数据发送给你了 ； 但 未必你所有的数据都全部发送给对方了 ， 所以 你可以未必会马上会关闭 SOCKET, 也即你可能还需要发送一些数据给对方之后，再发送 FIN 报文给对方来表示你同意现在可以关闭连接了，所以它这里的 ACK 报文和 FIN 报文多数情况下都是分开发送的 . 第 5 章 传输层",
+      "topics": [
+        "t9",
+        "t8"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 88,
+      "printed": "88",
+      "status": "已读",
+      "method": "文字层",
+      "text": "88: 使用 TCP 对实时语音数据的传输是否有问题 ? 使用 UDP 传送数据文件时有什么问题 ? TCP 需要建立连接和维护状态，提供了确认、重传、拥塞控制等机制，虽然保证了传输的可靠性，但也增加了网络延迟和开销，还会导致报文的乱序、重复等现象，影响实时语音数据的实时性、连贯性和清晰度。实时音频 / 视频传输，不宜重传，可容忍少量数据的丢失或出错，但不允许有太大的时延，因此适合使用 UDP 。 UDP 不需要建立连接，没有重传机制，不保证可靠交付，因此不适合可靠性要求高的应用，在传送数据文件时可能会丢失数据。对于可靠性要求高但实时性要求低的应用，如文件传输、电子邮件等，适合使用 TCP 。 第 5 章   传输层",
+      "topics": [
+        "t8",
+        "t2"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 89,
+      "printed": "89",
+      "status": "已读",
+      "method": "文字层",
+      "text": "89: 主机甲与主机乙之间已建立一个TCP连接，双方持续有数据传输，且数据无差错与丢失。若甲收到1个来自乙的TCP段，该段的序号 为 20 13 、确认序号 为 31 46 、有效载荷 为 5 00 字节，计算甲立即发送给乙的TCP段的序号和确认序号？ 若甲收到1个来自乙的TCP段，该段的序号seq = 20 13 、确认序号ack = 31 46 、有效载荷 为 5 00 字节，则甲立即发送给乙的TCP段的序号seq1=ack = 31 46 和确认序号ack1=seq + 5 00 = 2 5 13 ，答案 为 31 46、2 51 3 第 5 章 传输层",
+      "topics": [
+        "t10",
+        "t8"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 90,
+      "printed": "90",
+      "status": "已读",
+      "method": "文字层",
+      "text": "90: 主机甲和主机乙间已建立一个TCP连接，主机甲向主机乙发送了两个连续的TCP段，分别包含300字节和500字节的有效载荷，第一个段的序列号为200，主机乙正确接收到两个段后，计算发送给主机甲的确认序列号。 1000。 主机乙正确接收到两个段，共300字节加500字节共800个字节，第一个段的序列号为200，则表明确认号为800+200=1000。 第 5 章 传输层",
+      "topics": [
+        "t10",
+        "t8"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 91,
+      "printed": "91",
+      "status": "已读",
+      "method": "文字层",
+      "text": "91: 主机甲与主机乙之间已建立了一个TCP连接，主机甲向主机乙发送了3个连续的TCP段，分别包含300字节、400字节和500字节的有效载荷，第3个段的序号为900。若主机乙仅正确接收到第1和第3个段，则计算主机乙发送给主机甲的确认序号。 TCP的序号是所发数据部分的第一个字节的编号，而对方返回确认时，要对所连续接收字节的最后 一个正确编号进行确认。本题中乙需要对第1段报文进行确认。因第3段的序号是900，则 900-400=500，所以第1段的最后一个字节序号应该是499，对它的确认则应该是500。. 第 5 章 传输层",
+      "topics": [
+        "t10",
+        "t8"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 92,
+      "printed": "92",
+      "status": "已读",
+      "method": "文字层",
+      "text": "92: 第 6 章 应用层 常见的应用层协议 HTTP、 FTP 、 DNS 、 SMTP 、 POP3 、 IMAP 、 MIME 、 DHCP 等的功能和协议机制 我国 的顶级的域名 是 .CN 。 我国 政府的顶级的域名是.gov DNS （域名系统）协议是一种将域名转换为 IP 地址 的协议",
+      "topics": [
+        "t11"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 93,
+      "printed": "93",
+      "status": "已读",
+      "method": "文字层",
+      "text": "93: H T T P F T P S M T P T F T P D N S T e l n e t S N M P 21 23 25 53 69 161 TCP                     UDP 应用层 传输层 TCP 和 UDP 都用端口 (port) 号来识别应用层实体，以便准确地把信息提交给上层对应的协议（进程）。 port 80 第 6 章 应用层",
+      "topics": [
+        "t8"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 94,
+      "printed": "94",
+      "status": "已读",
+      "method": "文字层",
+      "text": "94: HTTP 是 WWW 的核心，当访问一个URL为网页时，浏览器首先向 DNS 请求解析网页的IP地址。获得解析后的IP地址后，浏览器通过 80 端口与服务器建立 TCP 连接。随后浏览器发送取文件命令 GET 。服务器响应并将文件index.htm发送给 浏览器 ，最后释放连接 。 Brower /Server结构是 把 Web 技术 和 数据库 技术结合起来的一种应用模式 。 第 6 章 应用层",
+      "topics": [
+        "t8",
+        "t11"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 95,
+      "printed": "95",
+      "status": "已读",
+      "method": "文字层",
+      "text": "95: 一台主机要解析 www.cskaoyan.com 的 IP 地址，若这台主机配置的域名服务器为 202.120.66.68, 因特网顶级域名服务器为 11.2.8.6, 而存储 www.cskaoyan.com 的 IP 地址对应关系的域名服务器为 202.113.16.10, 请阐述这台主机解析该域名首先查询什么？为什么 ？ 首先都要查询本地域名服务器。 原因：当这台主机发出对 www.cskaoyan.com 的 DNS 查询报文时，这个查询报文首先被送往该主机的本地域名服务器 202.120.66.68 。本地域名服务器不能立即回答该查询时，就以 DNS 客户的身份向某一根域名服务器查询。但不管采用何种查询方式，首先都要查询本地域名服务器。 第 6 章 应用层",
+      "topics": [
+        "t11"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 96,
+      "printed": "96",
+      "status": "已读",
+      "method": "文字层",
+      "text": "96: 网络安全的概念； 目前网络正面临的安全威胁； 防火墙的类型及各自的特点； 第 8 章 网络安全",
+      "topics": [
+        "t12"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 97,
+      "printed": "97",
+      "status": "已读",
+      "method": "文字层",
+      "text": "97: 防火墙的类型及各自的特点 防火墙是隔壁内部网和外部网的一类安全系统，通常防火墙中 使用的技术有过滤和代理两种。路由器可以根据 Ip地址 进行过滤，以阻挡某些非法访问。 SOCKS 是一种代理协议，使用该协议的代理服务器是一种 应用层 网关。另外一种代理服务器使用 NAT 技术，它可以吧内部网络中的某些私有的地址隐藏起来。 第 8 章 网络安全 防火墙的类型分为 包过滤型防火墙 和 应用级防火墙 两种类型 。",
+      "topics": [
+        "t12"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 98,
+      "printed": "98",
+      "status": "已读",
+      "method": "文字层",
+      "text": "98: 什么是网络安全？目前网络正面临哪些安全威胁？ 为了保障网络安全，需要构建完整的安全防护体系。 根据 OSI 安全体系结构，网络安全服务主要包括 认证服务、保密性服务、访问控制服务、完整性服务和不可否认服务。 第 8 章 网络安全",
+      "topics": [
+        "t12",
+        "t1"
+      ]
+    },
+    {
+      "m": "m1",
+      "p": 99,
+      "printed": "99",
+      "status": "已读",
+      "method": "文字层",
+      "text": "99: 答疑 请同学们提问？",
+      "topics": []
+    },
+    {
+      "m": "m2",
+      "p": 1,
+      "printed": "",
+      "status": "已读",
+      "method": "文字层",
+      "text": "10 道选择 + 8 道简答（第 1–2 章）",
+      "topics": [
+        "t1",
+        "t3"
+      ]
+    },
+    {
+      "m": "m4",
+      "p": 1,
+      "printed": "",
+      "status": "已读",
+      "method": "文字层",
+      "text": "八小问 + 参考答案：远程管理、VLAN、Trunk、RSTP、地址、PPP PAP、RIPv2、ACL",
+      "topics": [
+        "t13",
+        "t4"
+      ]
+    },
+    {
+      "m": "m5",
+      "p": 1,
+      "printed": "",
+      "status": "已读",
+      "method": "文字层",
+      "text": "选择 + 简答（协议要素、分层、拓扑）",
+      "topics": [
+        "t1"
+      ]
+    },
+    {
+      "m": "m6",
+      "p": 1,
+      "printed": "",
+      "status": "已读",
+      "method": "文字层",
+      "text": "选择 + 综合应用（奈氏、香农、曼彻斯特波形）",
+      "topics": [
+        "t3",
+        "t2"
+      ]
+    },
+    {
+      "m": "m7",
+      "p": 1,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "体量大（约 170 KB 文字），只读了目录当索引，没有逐题核",
+      "fix": "需要时读：文字层可直接取，能补简答模板"
+    },
+    {
+      "m": "m8",
+      "p": 1,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "2024 秋的实验题 1，没读",
+      "fix": "若确认考实验题，读它作第二套练习"
+    },
+    {
+      "m": "m9",
+      "p": 1,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只看了第 2 页的题型与分值，其余没读",
+      "fix": "只在核对「题型逐年变」时用到，不必全读"
+    },
+    {
+      "m": "m10",
+      "p": 1,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只看了第 2 页的题型与分值，其余没读",
+      "fix": "只在核对「题型逐年变」时用到，不必全读"
+    },
+    {
+      "m": "m11",
+      "p": 1,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只看了第 2 页的题型与分值，其余没读",
+      "fix": "只在核对「题型逐年变」时用到，不必全读"
+    },
+    {
+      "m": "m12",
+      "p": 1,
+      "printed": "",
+      "status": "未读",
+      "method": "",
+      "why": "只看了第 2 页的题型与分值，其余没读",
+      "fix": "只在核对「题型逐年变」时用到，不必全读"
+    }
+  ]
+}
+</script>
+<!-- ↑↑↑ 底稿数据到此为止 -->
+
+<script>
+(function(){
+"use strict";
+var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+var FINE = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
+var MAC = /Mac|iPhone|iPad/.test(navigator.platform || '');
+if (FINE) document.documentElement.className += ' fine';
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function $(s, r){ return (r || document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+var P = {
+  chevL:'<path d="M15 18l-6-6 6-6"/>', chevR:'<path d="M9 6l6 6-6 6"/>', arrowR:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.2-4.2"/>',
+  layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+  warn:'<path d="M12 3.5l9.2 16H2.8z"/><path d="M12 10v4.2M12 17.2v.1"/>', check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>', zoom:'<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.2-4.2M11 8v6M8 11h6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>', image:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 16.5l5-4.5 4 3.5 3-2.5 6 5"/><circle cx="15.5" cy="8.5" r="1.5"/>',
+  lock:'<rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', key:'<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7.5 14h9"/>',
+  file:'<path d="M14 3H6.5A2 2 0 0 0 4.5 5v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8.5z"/><path d="M14 3v5.5h5.5"/>', info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.1"/>'
+};
+function I(n, c){ return '<svg class="i' + (c ? ' ' + c : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[n] || '') + '</svg>'; }
+
+/* ───────── 读数据 ───────── */
+var RAW = document.getElementById('source'), D, ERR = null;
+try { D = JSON.parse(RAW ? RAW.textContent : ''); if (!D || typeof D !== 'object' || Array.isArray(D)) throw new Error('最外层要是一个 { … } 对象'); } catch(e){ ERR = e; }
+if (ERR){ parseError(ERR, RAW ? RAW.textContent : ''); return; }
+function parseError(e, text){
+  var msg = String(e && e.message || e), line = 0, col = 0, m;
+  if ((m = /line (\d+) column (\d+)/.exec(msg))){ line = +m[1]; col = +m[2]; }
+  else if ((m = /position (\d+)/.exec(msg))){ var b = text.slice(0, +m[1]).split('\n'); line = b.length; col = b[b.length - 1].length + 1; }
+  var why = '数据的写法不对。';
+  if (/Unexpected end|end of JSON|Unterminated/i.test(msg)) why = '数据没写完：多半是结尾少了 } 或 ]，或者少了一个引号。';
+  else if (/control character/i.test(msg)) why = '某个字符串里直接换了行：换行要写成 \\n。';
+  else if (/property name|Expected ','|Unexpected token/i.test(msg)) why = '多半是少了逗号、多了逗号（最后一项后面不能有逗号），或者引号用成了中文引号。';
+  var snip = '';
+  if (line){ var L = text.split('\n'), out = []; for (var i = Math.max(0, line - 3); i < Math.min(L.length, line + 2); i++){ var s = (i + 1 === line ? '→ ' : '  ') + String(i + 1).padStart(4, ' ') + '  ' + esc(L[i].slice(0, 180)); out.push(i + 1 === line ? '<span class="hl">' + s + '</span>' : s); } snip = '\n\n' + out.join('\n'); }
+  document.title = '底稿打不开';
+  document.getElementById('app').innerHTML = '<div class="err" role="alert"><div class="ic">' + I('warn') + '</div><h1>底稿打不开</h1><p>这份文件里的数据写坏了，所以没法显示。把这个文件发回给做它的 Agent，说「底稿打不开」，把下面这段一起发过去。</p><pre>' + esc(why) + '\n位置：source 数据' + (line ? '第 ' + line + ' 行第 ' + col + ' 个字附近' : '（浏览器没给出位置）') + '\n原始报错：' + esc(msg) + snip + '</pre></div>';
+}
+var STATUS = { '已读':'ok', '读不全':'part', '未读':'none', '重复':'skip', '无关':'skip' };
+var WARN = [];
+var MATS = (Array.isArray(D.materials) ? D.materials : []).filter(function(m){ return m && m.id; });
+var M = {}; MATS.forEach(function(m){ M[m.id] = m; if (!m.name) m.name = m.id; });
+var RAWP = (Array.isArray(D.pages) ? D.pages : []).filter(function(pg, k){ if (!pg || !pg.m || pg.p == null){ WARN.push('pages 第 ' + (k + 1) + ' 条缺 m 或 p，没显示'); return false; } return true; });
+var seenKey = {};
+RAWP.forEach(function(pg){
+  var where = (M[pg.m] ? M[pg.m].name : pg.m) + ' 第 ' + pg.p + ' 页';
+  if (!M[pg.m]){ WARN.push(esc(where) + '：materials 里没有「' + esc(pg.m) + '」'); M[pg.m] = { id:pg.m, name:pg.m }; MATS.push(M[pg.m]); }
+  if (!STATUS[pg.status]){ WARN.push(esc(where) + '：status「' + esc(pg.status) + '」不是五个值之一，按「未读」显示'); pg.status = '未读'; }
+  if (pg.status !== '已读' && !pg.why) WARN.push(esc(where) + '：「' + pg.status + '」要写 why（为什么）');
+  if ((pg.status === '读不全' || pg.status === '未读') && !pg.fix) WARN.push(esc(where) + '：「' + pg.status + '」要写 fix（怎么补）');
+  if (pg.status === '读不全' && !pg.img) WARN.push(esc(where) + '：读不全的页一定要存原页图 img');
+  var k = pg.m + '-p' + pg.p; if (seenKey[k]) WARN.push(esc(where) + '：重复写了两行'); seenKey[k] = 1;
+});
+MATS.forEach(function(m){ var n = RAWP.filter(function(pg){ return pg.m === m.id; }).length; if (m.pages && n !== +m.pages) WARN.push(esc(m.name) + '：写着共 ' + m.pages + ' 页，底稿里有 ' + n + ' 行（每一页都要有一行）'); });
+var ALL = [];
+MATS.forEach(function(m){ RAWP.filter(function(pg){ return pg.m === m.id; }).sort(function(a, b){ return a.p - b.p; }).forEach(function(pg){ ALL.push(pg); }); });
+function key(pg){ return pg.m + '-p' + pg.p; }
+function byKey(k){ for (var i = 0; i < ALL.length; i++) if (key(ALL[i]) === k) return ALL[i]; return null; }
+function mname(pg){ return M[pg.m] ? M[pg.m].name : pg.m; }
+function sk(pg){ return STATUS[pg.status] || 'none'; }
+function isIdx(pg){ return pg.status === '读不全' || (pg.method === '系统识别' && pg.status !== '已读'); }
+var GAPS = ALL.filter(function(pg){ return pg.status === '读不全' || pg.status === '未读'; });
+document.title = D.title || '底稿';
+
+var GLS = {
+  ok:'<circle cx="8" cy="8" r="7" class="f"/><path d="M4.9 8.3l2.1 2.1 4.2-4.4" class="w"/>',
+  part:'<circle cx="8" cy="8" r="6.2" class="s"/><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" class="f"/>',
+  none:'<circle cx="8" cy="8" r="6.2" class="s"/><path d="M5.8 5.8l4.4 4.4M10.2 5.8l-4.4 4.4" class="x"/>',
+  skip:'<circle cx="8" cy="8" r="6.2" class="s"/><path d="M4.2 11.8l7.6-7.6" class="x"/>'
+};
+function glyph(k){ return '<svg class="gl st-' + k + '" viewBox="0 0 16 16" aria-hidden="true">' + GLS[k] + '</svg>'; }
+function pill(pg){ var k = sk(pg); return '<span class="pill ' + k + '">' + glyph(k) + esc(pg.status) + '</span>'; }
+
+/* ───────── 左栏：台账 ───────── */
+function counts(){ var c = { '已读':0, '读不全':0, '未读':0, '重复':0, '无关':0 }; ALL.forEach(function(pg){ c[pg.status]++; }); return c; }
+function covHTML(){
+  var c = counts(), n = ALL.length || 1, skip = c['重复'] + c['无关'];
+  return '<div class="cov"><div class="cov-bar" role="img" aria-label="已读 ' + c['已读'] + '，读不全 ' + c['读不全'] + '，未读 ' + c['未读'] + '，重复或无关 ' + skip + '">'
+    + [['ok', c['已读']], ['part', c['读不全']], ['none', c['未读']], ['skip', skip]].map(function(x){ return x[1] ? '<i class="' + x[0] + '" style="width:' + (x[1] / n * 100) + '%"></i>' : ''; }).join('') + '</div>'
+    + '<div class="cov-l"><span>' + glyph('ok') + '已读<b>' + c['已读'] + '</b></span><span>' + glyph('part') + '读不全<b>' + c['读不全'] + '</b></span><span>' + glyph('none') + '未读<b>' + c['未读'] + '</b></span><span>' + glyph('skip') + '跳过<b>' + skip + '</b></span></div></div>';
+}
+function gapsHTML(curK){
+  if (!GAPS.length) return '';
+  return '<div class="blk"><div class="blk-h"><span>要补的页</span><span class="mono">' + GAPS.length + '</span></div>' + GAPS.map(function(pg){ return '<button class="gap' + (key(pg) === curK ? ' on' : '') + '" data-go="' + esc(key(pg)) + '">' + glyph(sk(pg)) + '<span class="tx"><b>' + esc(mname(pg)) + ' · 第 ' + pg.p + ' 页</b><span>' + esc(pg.why || pg.status) + '</span></span></button>'; }).join('') + '</div>';
+}
+function sideHTML(curK){
+  return '<div class="brand"><span class="logo">' + I('layers') + '</span><span><b>底稿 · 原文回查</b><span>' + esc(D.title || '底稿') + '</span></span></div>'
+    + '<button class="find" data-act="find">' + I('search') + '<span>搜原文、跳到某页</span><kbd>' + (MAC ? '⌘' : 'Ctrl') + '</kbd><kbd style="margin-left:2px">K</kbd></button>'
+    + '<div class="blk"><div class="blk-h"><span>读到哪了</span><span class="mono">' + ALL.length + ' 页</span></div>' + covHTML() + '</div>'
+    + gapsHTML(curK)
+    + '<div class="blk"><div class="blk-h"><span>材料</span><span class="mono">' + MATS.length + ' 份</span></div>' + MATS.map(function(m){
+      var pages = ALL.filter(function(pg){ return pg.m === m.id; });
+      return '<div class="mat-n"><div class="nm"><button data-go="" data-mat="' + esc(m.id) + '" title="' + esc(m.name) + '">' + esc(m.name) + '</button><span class="mono">' + pages.length + ' 页</span></div><div class="cells">' + pages.map(function(pg){ return '<button class="cell ' + sk(pg) + (key(pg) === curK ? ' on' : '') + '" data-go="' + esc(key(pg)) + '" title="第 ' + pg.p + ' 页 · ' + esc(pg.status) + '" aria-label="' + esc(m.name) + ' 第 ' + pg.p + ' 页，' + esc(pg.status) + '"></button>'; }).join('') + '</div></div>';
+    }).join('') + '</div>'
+    + '<div class="side-foot">' + I('lock') + '底稿是你自己的材料，留在这台电脑上，不发到别处。' + (FINE ? '<br>按 <kbd style="display:inline-block;margin:0 2px">?</kbd> 看快捷键' : '') + '</div>'
+    + (WARN.length ? '<button class="warnlink" data-act="warns">' + I('warn') + '数据提示 ' + WARN.length + ' 条（给 Agent 看）</button>' : '');
+}
+
+/* ───────── 总览 ───────── */
+function verdictHTML(){
+  if (!ALL.length) return '<div class="verdict warn">' + I('warn') + '<div class="tx"><b>底稿里还没有页</b><span>读材料时每一页都要写一行。</span></div></div>';
+  if (GAPS.length){
+    var part = GAPS.filter(function(pg){ return pg.status === '读不全'; }).length, none = GAPS.length - part;
+    return '<div class="verdict warn" role="status">' + I('warn') + '<div class="tx"><b>还没读完：' + [part ? part + ' 页读不全' : '', none ? none + ' 页没读' : ''].filter(Boolean).join('，') + '</b><span>这些页的内容，复习包里不下结论；回查时以原页为准。</span></div><button class="btn" data-go="' + esc(key(GAPS[0])) + '">逐页看要补的' + I('arrowR') + '</button></div>';
+  }
+  return '<div class="verdict good" role="status">' + I('check') + '<div class="tx"><b>每一页都有着落了</b><span>' + ALL.length + ' 页里，' + counts()['已读'] + ' 页已读，其余是重复或无关，都写了理由。</span></div></div>';
+}
+function thumbHTML(pg){
+  var k = sk(pg), m = M[pg.m] || {};
+  var inner = pg.img ? '<img src="' + esc(pg.img) + '" alt="' + esc(mname(pg)) + ' 第 ' + pg.p + ' 页" loading="lazy" data-img="1">'
+    : pg.text ? '<div class="ph">' + esc(pg.text).replace(/\n/g, '<br>') + '</div>'
+    : '<div class="ph blank">' + (pg.status === '重复' || pg.status === '无关' ? '跳过' : '没有存原页图') + '</div>';
+  var flag = k === 'ok' ? '' : '<span class="th-flag">' + pill(pg) + '</span>';
+  return '<button class="th ' + k + '" data-go="' + esc(key(pg)) + '" id="th-' + esc(key(pg)) + '"><div class="th-img">' + flag + inner + '</div>'
+    + '<div class="th-cap"><span class="mono">第 ' + pg.p + ' 页</span><small>' + (pg.printed && String(pg.printed) !== String(pg.p) ? '印 ' + esc(pg.printed) : esc(pg.method || '')) + '</small></div>'
+    + (pg.why ? '<div class="th-why">' + esc(pg.why) + '</div>' : '') + '</button>';
+}
+function overview(){
+  var h = '<div class="mtop mobile-only"><div class="brand"><span class="logo">' + I('layers') + '</span><span><b>底稿 · 原文回查</b></span></div><button class="btn icon" data-act="find" aria-label="搜索">' + I('search') + '</button></div>';
+  h += '<header class="ov-h"><h1>' + esc(D.title || '底稿') + '</h1>' + (D.how ? '<p>' + esc(D.how) + '</p>' : '') + '</header>' + verdictHTML();
+  h += '<div class="mobile-only"><div class="blk">' + covHTML() + '</div>' + gapsHTML() + '</div>';
+  h += MATS.map(function(m){
+    var pages = ALL.filter(function(pg){ return pg.m === m.id; });
+    return '<section class="msec" id="mat-' + esc(m.id) + '"><div class="msec-h"><h2>' + esc(m.name) + '</h2><span class="mono">' + (m.pages ? '共 ' + m.pages + ' 页' : pages.length + ' 页') + '</span></div>'
+      + '<div class="msec-meta">' + (m.what ? '<span><em>写明的</em>' + esc(m.what) + '</span>' : '') + (m.how ? '<span><em>读法</em>' + esc(m.how) + '</span>' : '') + '</div>'
+      + '<div class="thumbs">' + pages.map(thumbHTML).join('') + '</div></section>';
+  }).join('');
+  if (WARN.length) h += '<div class="mobile-only"><button class="warnlink" data-act="warns">' + I('warn') + '数据提示 ' + WARN.length + ' 条（给 Agent 看）</button></div>';
+  return h;
+}
+
+/* ───────── 单页 ───────── */
+var HL = '';
+function linesHTML(text){
+  var q = HL, n = 0;
+  return '<div class="lines">' + String(text).split('\n').map(function(l){
+    var s = esc(l);
+    if (q){ var eq = esc(q), parts = s.split(eq); if (parts.length > 1){ s = parts.map(function(p, i){ return i ? '<mark' + (n++ === 0 ? ' class="cur"' : '') + '>' + eq + '</mark>' + p : p; }).join(''); } }
+    return '<div class="ln"><span>' + (s || ' ') + '</span></div>';
+  }).join('') + '</div>';
+}
+function pageView(pg){
+  var m = M[pg.m] || {}, k = sk(pg), i = ALL.indexOf(pg), prev = ALL[i - 1], next = ALL[i + 1];
+  var same = ALL.filter(function(x){ return x.m === pg.m; }), si = same.indexOf(pg);
+  var gi = GAPS.indexOf(pg), nextGap = GAPS.length > 1 && gi >= 0 ? GAPS[(gi + 1) % GAPS.length] : (gi < 0 && GAPS.length ? null : null);
+  var idx = isIdx(pg), cnt = 0;
+  if (HL && pg.text){ var t = String(pg.text); var p0 = 0; while ((p0 = t.indexOf(HL, p0)) >= 0){ cnt++; p0 += HL.length; } }
+  var h = '<div class="pbar"><button class="back" data-go="" aria-label="回总览">' + I('chevL') + '总览</button>'
+    + '<div class="crumb"><b>' + esc(m.name || pg.m) + '</b><span class="mono">第 ' + pg.p + ' 页</span>' + (pg.printed && String(pg.printed) !== String(pg.p) ? '<small>页面上印的是「' + esc(pg.printed) + '」</small>' : '') + '</div>'
+    + (HL ? '<span class="hl-bar">「' + esc(HL) + '」' + cnt + ' 处<button data-act="clearhl" aria-label="清掉高亮">' + I('x') + '</button></span>' : '')
+    + '<div class="pnav"><button class="btn icon" data-act="find" aria-label="搜索">' + I('search') + '</button><button class="btn icon" data-go="' + (prev ? esc(key(prev)) : '') + '"' + (prev ? '' : ' disabled') + ' aria-label="上一页" title="上一页 ←">' + I('chevL') + '</button><span class="mono">' + (i + 1) + ' / ' + ALL.length + '</span><button class="btn icon" data-go="' + (next ? esc(key(next)) : '') + '"' + (next ? '' : ' disabled') + ' aria-label="下一页" title="下一页 →">' + I('chevR') + '</button></div></div>';
+  h += '<div class="pv">';
+  var st = '<div class="pstat ' + k + '">' + glyph(k) + '<div class="tx"><b>' + esc(pg.status) + '</b>' + (pg.method ? ' · ' + esc(pg.method) : '') + (pg.why ? ' — ' + esc(pg.why) : (k === 'ok' ? (pg.method === '看原图' ? ' — 对照原页图读过' : pg.method === '文字层' ? ' — 直接取的文件里的字' : '') : '')) + (pg.fix ? '<span class="fix">怎么补：' + esc(pg.fix) + '</span>' : '') + '</div>'
+    + (gi >= 0 && GAPS.length > 1 ? '<button class="btn" data-go="' + esc(key(nextGap)) + '">下一处要补的' + I('arrowR') + '</button>' : '') + '</div>';
+  h += st + '<div class="split">';
+  h += '<section class="pane orig"><div class="pane-h">原页' + (pg.status === '读不全' && pg.img ? '<span class="pill ok">以这张为准</span>' : (pg.status === '未读' && pg.img ? '<span class="pill none">这张也看不清</span>' : '')) + '<span class="r">' + (pg.img ? '<button class="btn ghost icon" data-act="zoom" aria-label="放大看" title="放大看（Z）">' + I('zoom') + '</button>' : '') + '</span></div>'
+    + (pg.img ? '<div class="table" data-act="zoom" title="点一下放大"><img src="' + esc(pg.img) + '" alt="' + esc(m.name || '') + ' 第 ' + pg.p + ' 页原页" data-img="1"></div>'
+      : '<div class="noimg">' + I('image') + '这一页没有存原页图' + (k === 'part' || k === 'none' ? '<br>按上面的「怎么补」处理' : (pg.method === '文字层' ? '<br>文字是直接从文件里取的' : '')) + '</div>') + '</section>';
+  h += '<section class="pane txt' + (idx ? ' idx' : '') + '"><div class="pane-h">读出来的文字' + (idx && pg.text ? '<span class="pill part">只当索引</span>' : (k === 'ok' ? '<span class="pill ok">' + glyph('ok') + '可以引用</span>' : '')) + '</div>'
+    + (pg.text ? linesHTML(pg.text) : '<div class="notext">' + (k === 'skip' ? '跳过的页不读文字。' : '没有读出文字。') + '</div>')
+    + (idx && pg.text ? '<div class="idx-note">' + I('warn') + '<span>这是识别结果：公式、手写、表格可能读错，只用来找「哪一题在哪」。内容以' + '<span class="wide-txt">左边</span>' + '原页为准。</span></div>' : '')
+    + '</section></div></div>';
+  h += '<div class="pdock"><button class="btn" data-go="' + (prev ? esc(key(prev)) : '') + '"' + (prev ? '' : ' disabled') + '>' + I('chevL') + '上一页</button><span class="mono">' + (i + 1) + ' / ' + ALL.length + '</span><button class="btn" data-go="' + (next ? esc(key(next)) : '') + '"' + (next ? '' : ' disabled') + '>下一页' + I('chevR') + '</button></div>';
+  return h;
+}
+
+/* ───────── 渲染、路由 ───────── */
+var app = document.getElementById('app'), CUR = null, LASTK = null;
+function parseHash(){
+  var h = location.hash.replace(/^#/, ''), r = { k:'' };
+  if (!h) return r;
+  if (/^q=/.test(h)){ r.q = decodeURIComponent(h.slice(2)); return r; }
+  if (/(^|&)file=/.test(h)){
+    var f = '', p = '';
+    h.split('&').forEach(function(kv){ var a = kv.split('='); if (a[0] === 'file') f = decodeURIComponent(a[1] || ''); if (a[0] === 'p') p = decodeURIComponent(a[1] || ''); });
+    var hit = ALL.filter(function(pg){ return mname(pg) === f && String(pg.p) === String(p); })[0];
+    r.k = hit ? key(hit) : ''; if (!hit) r.miss = f + (p ? ' 第 ' + p + ' 页' : ''); r.fromLink = true; return r;
+  }
+  r.k = decodeURIComponent(h); return r;
+}
+function render(dir){
+  var r = parseHash(), pg = r.k ? byKey(r.k) : null;
+  if (r.k && !pg) r.miss = r.miss || r.k;
+  CUR = pg;
+  var wide = window.innerWidth >= 1000;
+  app.innerHTML = '<div class="shell"><aside class="side" aria-label="台账">' + sideHTML(pg ? key(pg) : '') + '</aside><main class="main"><div class="view' + (pg ? ' page' : '') + (dir ? ' fx-' + dir : '') + '">' + (pg ? pageView(pg) : overview()) + '</div></main></div>';
+  if (pg){ $$('.wide-txt').forEach(function(e){ e.textContent = wide ? '左边' : '上面'; }); }
+  if (r.miss) toast(I('info') + '底稿里没有「' + esc(r.miss) + '」这一页的记录。看看总览里有哪些页。');
+  if (r.q != null){ try { history.replaceState(null, '', location.href.split('#')[0]); } catch(err){} openPal(r.q); }
+  if (pg && HL){ var mk = $('mark.cur'); if (mk && mk.scrollIntoView) mk.scrollIntoView({ block:'center' }); }
+  else if (!pg && LASTK){ var th = document.getElementById('th-' + LASTK); if (th){ th.scrollIntoView({ block:'center' }); th.classList.add('flash'); } else window.scrollTo(0, 0); }
+  else window.scrollTo(0, 0);
+  LASTK = pg ? key(pg) : null;
+}
+var navDir = 'in';
+window.addEventListener('hashchange', function(){ closePal(); closeZoom(); closeSheet(); render(RM ? 'fade' : navDir); navDir = 'in'; });
+function goKey(k, dir){
+  navDir = dir || 'in';
+  var curH = location.hash.replace(/^#/, '');
+  if ((k || '') === curH){ render(RM ? 'fade' : navDir); return; }
+  location.hash = k || '';   // 触发 hashchange → render
+}
+
+/* ───────── 搜索面板 ───────── */
+var PAL = null;
+function openPal(q){
+  closePal();
+  var sc = document.createElement('div'); sc.className = 'scrim'; sc.setAttribute('data-act', 'closepal');
+  var el = document.createElement('div'); el.className = 'pal'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', '搜索底稿');
+  el.innerHTML = '<div class="pal-in">' + I('search') + '<input id="palq" type="text" autocomplete="off" spellcheck="false" placeholder="搜原文，或输入「往年卷 2」跳到那一页" aria-label="搜索"><kbd style="display:inline-block">Esc</kbd></div><div class="pal-res" id="palres" role="listbox"></div><div class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd>选择</span><span><kbd>Enter</kbd>打开</span><span><kbd>Esc</kbd>关闭</span></div>';
+  document.body.appendChild(sc); document.body.appendChild(el);
+  PAL = { sc:sc, el:el, sel:0, items:[] };
+  var inp = $('#palq'); inp.value = q || ''; inp.focus(); palSearch();
+  var tm; inp.addEventListener('input', function(){ clearTimeout(tm); tm = setTimeout(palSearch, 60); });
+}
+function closePal(){ if (!PAL) return; PAL.sc.remove(); PAL.el.remove(); PAL = null; }
+function snippet(t, q){ var i = t.indexOf(q); if (i < 0) return esc(t.slice(0, 60)); var a = Math.max(0, i - 22), s = t.slice(a, i + q.length + 36).replace(/\n/g, ' '); return (a ? '…' : '') + esc(s).split(esc(q)).join('<mark>' + esc(q) + '</mark>'); }
+function palSearch(){
+  if (!PAL) return;
+  var raw = $('#palq').value.trim(), q = raw, items = [], h = '';
+  var num = (/(\d+)/.exec(q) || [])[1], name = q.replace(/第|页|\bp\b|\d+/gi, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  if (q){
+    var jumps = [];
+    if (num) jumps = ALL.filter(function(pg){ return String(pg.p) === num && (!name || mname(pg).toLowerCase().indexOf(name) >= 0); });
+    else if (name) MATS.forEach(function(m){ if (m.name.toLowerCase().indexOf(name) >= 0){ var f = ALL.filter(function(pg){ return pg.m === m.id; })[0]; if (f) jumps.push(f); } });
+    var ql = q.toLowerCase();
+    var hits = ALL.filter(function(pg){ return (pg.text || '').toLowerCase().indexOf(ql) >= 0 || (pg.why || '').toLowerCase().indexOf(ql) >= 0; });
+    if (jumps.length){ h += '<div class="pal-sec">跳到</div>'; jumps.slice(0, 8).forEach(function(pg){ items.push({ k:key(pg), hl:'' }); h += '<button class="hit" data-hit="' + (items.length - 1) + '" role="option">' + glyph(sk(pg)) + '<span class="tx"><b>' + esc(mname(pg)) + ' · 第 ' + pg.p + ' 页</b><span>' + esc(pg.status) + (pg.why ? ' · ' + esc(pg.why) : '') + '</span></span>' + I('arrowR', 'go') + '</button>'; }); }
+    if (hits.length){ h += '<div class="pal-sec">原文里找到 · ' + hits.length + ' 页</div>'; hits.slice(0, 40).forEach(function(pg){ var t = String(pg.text || ''), n = 0, p0 = 0, tl = t.toLowerCase(); while ((p0 = tl.indexOf(ql, p0)) >= 0){ n++; p0 += ql.length; } var orig = n ? t.substr(tl.indexOf(ql), q.length) : q; items.push({ k:key(pg), hl:n ? orig : '' }); h += '<button class="hit" data-hit="' + (items.length - 1) + '" role="option">' + glyph(sk(pg)) + '<span class="tx"><b>' + esc(mname(pg)) + ' · 第 ' + pg.p + ' 页' + (isIdx(pg) ? '<span class="pill part" style="height:18px;margin-left:8px;font-size:11px">只当索引</span>' : '') + '</b><span>' + (n ? snippet(t, orig) : esc(pg.why || '')) + '</span></span>' + (n > 1 ? '<span class="n">' + n + ' 处</span>' : '') + I('arrowR', 'go') + '</button>'; }); }
+    if (!items.length) h = '<div class="pal-empty">没找到「' + esc(q) + '」。<br>识别出来的字可能有错：公式、手写的页，换个说法或直接翻原页看。<br>跳页可以写「' + esc((MATS[0] && MATS[0].name.replace(/\.[a-z]+$/i, '').slice(0, 4)) || '文件名') + ' 2」。</div>';
+  } else {
+    h += '<div class="pal-sec">' + (GAPS.length ? '要补的页' : '材料') + '</div>';
+    (GAPS.length ? GAPS : MATS.map(function(m){ return ALL.filter(function(pg){ return pg.m === m.id; })[0]; }).filter(Boolean)).forEach(function(pg){ items.push({ k:key(pg), hl:'' }); h += '<button class="hit" data-hit="' + (items.length - 1) + '">' + glyph(sk(pg)) + '<span class="tx"><b>' + esc(mname(pg)) + ' · 第 ' + pg.p + ' 页</b><span>' + esc(pg.why || pg.status) + '</span></span>' + I('arrowR', 'go') + '</button>'; });
+  }
+  PAL.items = items; PAL.sel = 0;
+  $('#palres').innerHTML = h; palSel(0);
+}
+function palSel(i){ if (!PAL) return; var hs = $$('.hit', PAL.el); if (!hs.length) return; PAL.sel = (i + hs.length) % hs.length; hs.forEach(function(b, k){ b.classList.toggle('on', k === PAL.sel); b.setAttribute('aria-selected', k === PAL.sel ? 'true' : 'false'); }); var on = hs[PAL.sel]; if (on && on.scrollIntoView) on.scrollIntoView({ block:'nearest' }); }
+function palOpen(i){ var it = PAL && PAL.items[i]; if (!it) return; HL = it.hl || ''; closePal(); goKey(it.k); }
+
+/* ───────── 放大看原页 ───────── */
+var Z = null;
+function openZoom(){
+  if (!CUR || !CUR.img) return;
+  closeZoom();
+  var el = document.createElement('div'); el.className = 'zoom'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', '放大看原页');
+  el.innerHTML = '<div class="z-bar"><span class="t">' + esc(mname(CUR)) + ' · 第 ' + CUR.p + ' 页</span><button data-z="out" aria-label="缩小">' + I('minus') + '</button><span class="mono" id="zpct">100%</span><button data-z="in" aria-label="放大">' + I('plus') + '</button><button data-z="fit">适应</button><button data-z="one">原大</button><button data-z="close" aria-label="关闭">' + I('x') + '</button></div><div class="z-stage" id="zst"><img id="zimg" alt="" draggable="false"><div class="z-tip">拖动查看 · 滚轮或 + − 缩放 · 双击切换 · Esc 关闭</div></div>';
+  document.body.appendChild(el);
+  Z = { el:el, s:1, x:0, y:0, nw:0, nh:0 };
+  var img = $('#zimg'); img.onload = function(){ Z.nw = img.naturalWidth || 1000; Z.nh = img.naturalHeight || 1414; img.style.width = Z.nw + 'px'; img.style.height = Z.nh + 'px'; zFit(); };
+  img.src = CUR.img;
+  var st = $('#zst'), drag = null;
+  st.addEventListener('pointerdown', function(e){ drag = { x:e.clientX, y:e.clientY, ox:Z.x, oy:Z.y }; st.classList.add('drag'); try { st.setPointerCapture(e.pointerId); } catch(err){} });
+  st.addEventListener('pointermove', function(e){ if (!drag) return; Z.x = drag.ox + e.clientX - drag.x; Z.y = drag.oy + e.clientY - drag.y; zApply(); });
+  st.addEventListener('pointerup', function(){ drag = null; st.classList.remove('drag'); });
+  st.addEventListener('wheel', function(e){ e.preventDefault(); var r = st.getBoundingClientRect(); zTo(Z.s * (e.deltaY < 0 ? 1.12 : 1 / 1.12), e.clientX - r.left, e.clientY - r.top); }, { passive:false });
+  st.addEventListener('dblclick', function(e){ var r = st.getBoundingClientRect(), f = zFitScale(); zTo(Math.abs(Z.s - f) < 0.01 ? Math.max(1, f * 2.2) : f, e.clientX - r.left, e.clientY - r.top, Math.abs(Z.s - f) >= 0.01); });
+}
+function zFitScale(){ var st = $('#zst'); return Math.min((st.clientWidth - 40) / Z.nw, (st.clientHeight - 40) / Z.nh); }
+function zFit(){ var st = $('#zst'), s = zFitScale(); Z.s = s; Z.x = (st.clientWidth - Z.nw * s) / 2; Z.y = (st.clientHeight - Z.nh * s) / 2; zApply(); }
+function zTo(ns, cx, cy, center){ ns = Math.max(0.1, Math.min(8, ns)); if (center){ zFit(); return; } var st = $('#zst'); if (cx == null){ cx = st.clientWidth / 2; cy = st.clientHeight / 2; } Z.x = cx - (cx - Z.x) * ns / Z.s; Z.y = cy - (cy - Z.y) * ns / Z.s; Z.s = ns; zApply(); }
+function zApply(){ var img = $('#zimg'); if (!img) return; img.style.transform = 'translate(' + Z.x + 'px,' + Z.y + 'px) scale(' + Z.s + ')'; var p = $('#zpct'); if (p) p.textContent = Math.round(Z.s * 100) + '%'; }
+function closeZoom(){ if (!Z) return; Z.el.remove(); Z = null; }
+
+/* ───────── 弹层、提示 ───────── */
+var SHEET = null;
+function openSheet(html){ closeSheet(); var sc = document.createElement('div'); sc.className = 'scrim'; sc.setAttribute('data-act', 'close'); var sh = document.createElement('div'); sh.className = 'sheet'; sh.setAttribute('role', 'dialog'); sh.innerHTML = html; document.body.appendChild(sc); document.body.appendChild(sh); SHEET = { sc:sc, sh:sh }; var b = sh.querySelector('.btn.pri'); if (b) b.focus(); }
+function closeSheet(){ if (!SHEET) return; SHEET.sc.remove(); SHEET.sh.remove(); SHEET = null; }
+function toast(html){ var box = document.getElementById('toasts'); box.innerHTML = ''; var t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.innerHTML = html; box.appendChild(t); setTimeout(function(){ t.classList.add('out'); setTimeout(function(){ if (t.parentNode) t.parentNode.removeChild(t); }, 200); }, 3600); }
+function keysSheet(){
+  var K = [['搜原文 / 跳到某页', (MAC ? '⌘' : 'Ctrl') + ' K'], ['也可以按', '/'], ['上一页 · 下一页', '← →'], ['放大看原页', 'Z'], ['回总览 / 关掉', 'Esc'], ['看这张表', '?']];
+  openSheet('<h2>快捷键</h2><div class="keys" style="margin-top:12px">' + K.map(function(k){ return '<div><span>' + k[0] + '</span><span>' + k[1].split(' ').map(function(x){ return '<kbd>' + x + '</kbd>'; }).join('') + '</span></div>'; }).join('') + '</div><div class="acts2"><button class="btn pri" data-act="close">知道了</button></div>');
+}
+function warnSheet(){ openSheet('<h2>数据提示</h2><p>这份底稿的数据里有 ' + WARN.length + ' 处缺了或对不上。把这些发给做底稿的 Agent 改。</p><div class="wl">' + WARN.map(function(w){ return '<div>' + I('warn') + '<span>' + w + '</span></div>'; }).join('') + '</div><div class="acts2"><button class="btn pri" data-act="close">知道了</button></div>'); }
+
+/* ───────── 交互 ───────── */
+document.addEventListener('click', function(e){
+  var z = e.target.closest('[data-z]');
+  if (z){ var a0 = z.getAttribute('data-z'); if (a0 === 'close') closeZoom(); else if (a0 === 'fit') zFit(); else if (a0 === 'one') zTo(1); else zTo(Z.s * (a0 === 'in' ? 1.25 : 0.8)); return; }
+  var hit = e.target.closest('[data-hit]'); if (hit){ palOpen(+hit.getAttribute('data-hit')); return; }
+  var g = e.target.closest('[data-go]');
+  if (g && !g.disabled){
+    var k = g.getAttribute('data-go'), mat = g.getAttribute('data-mat');
+    if (mat){ if (CUR) { LASTK = null; goKey('', 'back'); } setTimeout(function(){ var s = document.getElementById('mat-' + mat); if (s) s.scrollIntoView({ block:'start', behavior:RM ? 'auto' : 'smooth' }); }, CUR ? 40 : 0); return; }
+    if (k !== (CUR ? key(CUR) : '')) HL = '';
+    goKey(k, !k ? 'back' : (CUR && ALL.indexOf(byKey(k)) < ALL.indexOf(CUR) ? 'back' : 'in')); return;
+  }
+  var el = e.target.closest('[data-act]'); if (!el) return;
+  var a = el.getAttribute('data-act');
+  if (a === 'find'){ openPal(''); return; }
+  if (a === 'closepal'){ closePal(); return; }
+  if (a === 'zoom'){ openZoom(); return; }
+  if (a === 'clearhl'){ HL = ''; render(null); return; }
+  if (a === 'close'){ closeSheet(); return; }
+  if (a === 'warns'){ warnSheet(); return; }
+});
+document.addEventListener('keydown', function(e){
+  if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')){ e.preventDefault(); if (PAL) closePal(); else openPal(''); return; }
+  if (PAL){
+    if (e.key === 'Escape'){ e.preventDefault(); closePal(); }
+    else if (e.key === 'ArrowDown'){ e.preventDefault(); palSel(PAL.sel + 1); }
+    else if (e.key === 'ArrowUp'){ e.preventDefault(); palSel(PAL.sel - 1); }
+    else if (e.key === 'Enter'){ e.preventDefault(); palOpen(PAL.sel); }
+    return;
+  }
+  if (Z){ if (e.key === 'Escape'){ closeZoom(); } else if (e.key === '+' || e.key === '='){ zTo(Z.s * 1.25); } else if (e.key === '-'){ zTo(Z.s * 0.8); } else if (e.key === '0'){ zFit(); } return; }
+  if (SHEET){ if (e.key === 'Escape') closeSheet(); return; }
+  if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.key === '/'){ e.preventDefault(); openPal(''); return; }
+  if (e.key === '?'){ keysSheet(); return; }
+  if (e.key === 'Escape' && CUR){ goKey('', 'back'); return; }
+  if (CUR){
+    var i = ALL.indexOf(CUR);
+    if (e.key === 'ArrowLeft' && ALL[i - 1]){ e.preventDefault(); HL = ''; goKey(key(ALL[i - 1]), 'back'); }
+    else if (e.key === 'ArrowRight' && ALL[i + 1]){ e.preventDefault(); HL = ''; goKey(key(ALL[i + 1]), 'in'); }
+    else if ((e.key === 'z' || e.key === 'Z') && CUR.img){ openZoom(); }
+  }
+});
+window.addEventListener('error', function(e){
+  var t = e.target; if (!t || t.tagName !== 'IMG' || !t.getAttribute('data-img')) return;
+  var d = document.createElement('div'); d.className = 'noimg'; d.style.color = 'var(--none-text)';
+  d.innerHTML = I('image') + '原页图没加载出来<br><span style="font-size:12px">确认「原页/」文件夹和底稿在同一个地方，路径是：' + esc((t.getAttribute('src') || '').slice(0, 80)) + '</span>';
+  var host = t.closest('.table') || t.closest('.th-img'); if (host){ host.innerHTML = ''; host.appendChild(d); host.removeAttribute('data-act'); host.style.cursor = 'default'; } else t.parentNode.replaceChild(d, t);
+}, true);
+var rz; window.addEventListener('resize', function(){ clearTimeout(rz); rz = setTimeout(function(){ if (Z) zFit(); var w = window.innerWidth >= 1000; $$('.wide-txt').forEach(function(e){ e.textContent = w ? '左边' : '上面'; }); }, 120); });
+render('fade');
+})();
+</script>
+</body>
+</html>
