@@ -5589,9 +5589,17 @@ function probeFile(file, cb){
   if (PROBE[k] === true || PROBE[k] === false){ cb(PROBE[k]); return; }
   if (PROBE[k]){ PROBE[k].push(cb); return; }
   PROBE[k] = [cb];
+  var el = null;
   var done = function(ok){ var l = PROBE[k]; PROBE[k] = ok; if (el && el.parentNode) el.parentNode.removeChild(el); (l || []).forEach(function(f){ try { f(ok); } catch(e){} }); };
+  var url = encodeURI(k);
+  // 在 http(s) 上：同源 fetch HEAD 探一下（file:// 的 fetch 被浏览器禁掉，仍用下面的图片/脚本探）
+  if (/^https?:$/.test(location.protocol) && window.fetch){
+    fetch(url, { method:'HEAD', cache:'no-store' }).then(function(r){ done(r.ok); }).catch(function(){ done(false); });
+    setTimeout(function(){ if (Array.isArray(PROBE[k])) done(false); }, 4000);
+    return;
+  }
   // 本地文件拿不到 fetch：图片按图片探，别的文件按脚本探（文件在就是 load，读出来不是脚本只会报语法错、不会执行）
-  var img = /\.(png|jpe?g|gif|webp|svg)$/i.test(k), el = document.createElement(img ? 'img' : 'script'), url = encodeURI(k);
+  var img = /\.(png|jpe?g|gif|webp|svg)$/i.test(k); el = document.createElement(img ? 'img' : 'script');
   if (!img) PROBE_URLS.push(url);
   el.onload = function(){ done(true); }; el.onerror = function(){ done(false); };
   el.src = url;
