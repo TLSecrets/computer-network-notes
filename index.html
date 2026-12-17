@@ -8281,7 +8281,7 @@ document.addEventListener('click', safely(function(e){
   if (a === 'draft'){ var di = draftTarget(el); if (di) openDraft(di); return; }
   if (a === 'pen' || a === 'inkundo' || a === 'inkclear'){ inkAct(a, el); return; }
   if (a === 'strike'){ var si = cur(), L2 = el.getAttribute('data-l'), xs = inkOf(si.id).x; xs[L2] = !xs[L2]; paint(null); if (xs[L2]) toast('划掉了 ' + L2 + ' · 只是给自己看的记号，不影响判对错'); return; }
-  if (a === 'openx'){ openExtra(el.getAttribute('data-id'), el.getAttribute('data-hash'), { topic:el.getAttribute('data-topic'), test:el.getAttribute('data-test') === '1' }); return; }
+  if (a === 'openx'){ if (SHEET) closeSheet(true); openExtra(el.getAttribute('data-id'), el.getAttribute('data-hash'), { topic:el.getAttribute('data-topic'), test:el.getAttribute('data-test') === '1' }); return; }
   if (CT && /^(xtest|xopen|xgrade|xstop|xzoom|xprint|lprev|lnext|lplay|lreplay|pfz)$/.test(a)){ ctAct(a, el); return; }
   /*<desk>*/if (a === 'ltour'){ if (TOUR) tourEnd(); tourStart(); return; }/*</desk>*/
   if (a === 'lstatic'){ V.x.static = true; paint(null); return; }
